@@ -1,0 +1,149 @@
+# Paper 1 — Supplementary Materials (v2)
+
+**Manuscript Title:** External Evaluation of Source-Calibrated Mammography AI for High-Sensitivity Triage in a Canadian Screening Cohort  
+**Governing Research Question:** *Beyond Cancer Detection: Can Mammography AI Reliably Dismiss Non-Cancer Examinations in Unseen Hospitals?*
+
+---
+
+## Supplementary Methods & Provenance
+
+### S1. Full Model Provenance and Cryptographic Locks
+All model checkpoints and examination-level prediction CSVs were hashed using SHA-256 prior to joining protected target outcome labels.
+
+| Model ID | Backbone / Repository | Training / Pretraining | Checkpoint SHA-256 | Frozen RSNA `tau_98` | Frozen RSNA `tau_95` |
+|---|---|---|---|---:|---:|
+| `ce_b5` | Mammo-CLIP EffNet-B5 (`shawn24/Mammo-CLIP`) | UPMC pretrain + RSNA `train` (20 ep, BCE, `lr=3e-5`) | `adf1443455ee1b507485ee4b7f64932d5cf6f59bb6afcf11b9f415c634372d22` | 0.096193 | 0.124415 |
+| `trust_b5` | Mammo-CLIP EffNet-B5 (independent TRUST-style) | UPMC pretrain + RSNA `train` (20 ep, Focal + Dynamic Dismissal `m=0.10, lambda=0.05`) | `63388d790ce9cf8a8287adc7724358ced392a69b332ce1a5e46972750faa51cb` | 0.179548 | 0.195463 |
+| `dinov2_rsna` | DINOv2 ViT-S/14 (`Apache-2.0`) | `LVD-142M` frozen + linear head on RSNA `train` (best ep 2) | `b141c2631ca8e54e5d233239823aafaf18fa3f5d8c62c755339888f41f67d5f5` | 0.183436 | 0.206516 |
+| `resnet50_rsna` | `torchvision` ResNet-50 (`IMAGENET1K_V2`) | ImageNet-1K -> full RSNA `train` fine-tune (best ep 2) | `ed620c61e38ce47ceac99d73fb1b02c2dae4946552e4469f5395f19b2a0c9d32` | 0.000993 | 0.006931 |
+| `gmic_pretrained` | `nyukat/GMIC` `sample_model_1.p` (`AGPL-3.0`) | NYU (229,426 exams, 2010–2017); 0 RSNA training | `3b792e6de22fdccd34a43b4c1cc87a94f5f4fa8aed42722dce4e4badac347991` | 0.028874 | 0.046641 |
+| `nyu_fourview_pretrained` | `nyukat/breast_cancer_classifier` `sample_image_model.p` | NYU (229,426 exams, 2010–2017); 0 RSNA training (10-TTA) | `9a1d97f93493ea2007c00e6c1805dfa634cbc321ecdeba2c2adecd351e86b014` | 0.021428 | 0.034991 |
+| `gmic_rsna_finetuned` | `nyukat/GMIC` partial fine-tune | NYU pretrain + RSNA `train` (10.63M/14.11M params, best ep 1) | `11efb7c65f773fc7f4f7a7bf8b0620c276c63536a3e7e7b2bf84eed6024146d5` | 0.130208 | 0.158398 |
+| `nyu_fourview_rsna_finetuned` | NYU Four-View `head_only` | NYU pretrain + RSNA `train` (533,520 head params, best ep 5) | `b42a8b7d623210cd88369b402981b4d1050ea72052851c656c0bbd380532b00e` | 0.047732 | 0.069086 |
+| `glam_pretrained` | NYU GLAM `model_joint.ckpt` | NYU (2010–2017); 0 RSNA training | `a647ba9176b3e11d2dec7252054504f33856bcabb2bbe763432d3d20e7c65aec` | Cat C only | Cat C only |
+| `end2end_cbis_ddsm` | Shen End2End ResNet-50 | CBIS-DDSM digitized film (`S10`); Keras -> TorchScript | `1c93c4c3ff7f997cc235140340181995d0219162cecd0bf495381b777a2389be` | Cat C only | Cat C only |
+
+### S2. Statistical Methods Details
+- **RSNA 2-Fold Out-of-Fold (OOF) Evaluation:** `val_calib` (`N = 2,382` patients; `97` cancers) was stratified 50/50 by `(cancer, site_id)` (`seed = 42`) into `fold_a` (`1,191` patients; `49` cancers) and `fold_b` (`1,191` patients; `48` cancers). Thresholds from each fold were evaluated on the opposite fold to obtain independent source-side estimates, whereas full `val_calib` (`97` cancers) was used to freeze external thresholds (`tau_98`, `tau_95`).
+- **Conditional vs. Two-Stage Nested Cluster Bootstrap:** Primary external 95% CIs used `B = 2,000` cluster bootstrap replicates (`seed = 42`) over `split_cluster_id`, conditional on frozen source thresholds. To propagate source-threshold estimation variance from finite RSNA `val_calib` (`97` cancers), a two-stage nested bootstrap (`B = 2,000`, `seed = 42`) independently resampled `2,382` RSNA `val_calib` patients, recomputed `tau_98*` via `compute_target_recall_threshold`, and applied `tau_98*` to resampled NLBS `5,868` clusters (Table S2).
+- **Exact Definitions & Multiplicity:** Sensitivity = `TP/(TP+FN)`; Specificity = `TN/(TN+FP)`; Overall Dismissal = `(TN+FN)/N`; False Omission Rate (FOR) = `FN/(TN+FN)`. Pairwise McNemar tests across the 15 primary NLBS contrasts were adjusted using the Holm-Bonferroni procedure (`alpha = 0.05`, Table S7).
+
+---
+
+## Supplementary Tables
+
+### Table S1. RSNA Source Evaluation (`val_calib`, `N = 2,382` Patients, `97` Cancers — 2-Fold Patient-Disjoint OOF)
+
+| Model | Source Family | RSNA AUROC (95% CI) | RSNA AUPRC (95% CI) | OOF `@98%` Sens (Missed) | OOF `@98%` Dismissal | OOF `@95%` Sens (Missed) | OOF `@95%` Dismissal |
+|---|---|---|---|---|---|---|---|
+| `ce_b5` | RSNA-Sup | 0.7428 (0.6930, 0.7882) | 0.1064 (0.0785, 0.1504) | 98.97% (1) | 11.67% | 89.69% (10) | 29.09% |
+| `trust_b5` | RSNA-Sup | 0.7442 (0.6939, 0.7896) | 0.1072 (0.0794, 0.1500) | 98.97% (1) | 12.80% | 89.69% (10) | 29.43% |
+| `dinov2_rsna` | RSNA-Sup | 0.6302 (0.5791, 0.6802) | 0.0684 (0.0482, 0.1110) | 96.91% (3) | 7.77% | 95.88% (4) | 14.11% |
+| `resnet50_rsna` | RSNA-Sup | 0.6580 (0.6046, 0.7098) | 0.0869 (0.0609, 0.1346) | 97.94% (2) | 7.51% | 95.88% (4) | 14.02% |
+| `gmic_pretrained` | NYU-Pretrained | 0.8301 (0.7885, 0.8710) | 0.2509 (0.1719, 0.3346) | 98.97% (1) | 13.39% | 91.75% (8) | 38.54% |
+| `nyu_fourview_pretrained` | NYU-Pretrained | 0.7721 (0.7211, 0.8200) | 0.1924 (0.1296, 0.2813) | 96.91% (3) | 6.76% | 96.91% (3) | 14.57% |
+| `gmic_rsna_finetuned` | RSNA-FT (Exp 1) | 0.8570 (0.8177, 0.8936) | 0.3132 (0.2193, 0.4060) | 96.91% (3) | 21.70% | 95.88% (4) | 39.50% |
+| `nyu_fourview_rsna_finetuned` | RSNA-FT (Exp 1) | 0.8013 (0.7549, 0.8450) | 0.2362 (0.1605, 0.3322) | 98.97% (1) | 9.32% | 92.78% (7) | 32.70% |
+
+### Table S2. Exact Binomial, Conditional Bootstrap, and Two-Stage Nested Cluster-Bootstrap 95% CIs on NLBS (`N = 6,184`, Frozen 98% Target)
+
+| Model | Exact Binomial 95% CI Sens, % | Conditional 95% CI Spec, % | Conditional 95% CI Dis, % | Nested `tau_98` 95% CI | Nested 95% CI Sens, % | Nested 95% CI Spec, % | Nested 95% CI Dis, % |
+|---|---|---|---|---|---|---|---|
+| `ce_b5` | (84.15, 94.33) | (29.75, 32.17) | (29.26, 31.65) | (0.075850, 0.138102) | (73.51, 98.73) | (15.40, 57.24) | (15.08, 56.42) |
+| `trust_b5` | (78.03, 90.09) | (38.91, 41.48) | (38.31, 40.83) | (0.136995, 0.230669) | (64.73, 98.73) | (14.38, 66.39) | (14.09, 65.58) |
+| `dinov2_rsna` | (94.30, 99.59) | (9.09, 10.61) | (8.91, 10.40) | (0.173670, 0.224307) | (90.19, 100.00) | (6.87, 24.36) | (6.72, 24.05) |
+| `resnet50_rsna` | (93.36, 99.27) | (4.83, 6.01) | (4.77, 5.95) | (0.000897, 0.007065) | (82.16, 99.35) | (4.67, 21.00) | (4.60, 20.81) |
+| `gmic_pretrained` | (93.36, 99.27) | (23.65, 25.93) | (23.13, 25.38) | (0.017923, 0.071638) | (89.37, 99.37) | (12.56, 53.62) | (12.28, 52.68) |
+| `nyu_fourview_pretrained` | (97.59, 100.00) | (1.64, 2.37) | (1.59, 2.31) | (0.021115, 0.039805) | (96.18, 100.00) | (1.62, 22.42) | (1.59, 21.94) |
+
+### Table S3. NLBS Secondary Sensitivity Analyses: 95% Thresholds (`N = 6,184`), Full Cohort (`N = 6,359`), and Cluster-Collapsed (`N = 5,868`, 149 Pos)
+
+| Model | `@95%` Sens (Missed) | `@95%` Spec | `@95%` Dis | Full (`N=6,359`) AUROC (95% CI) | Full `@98%` Sens / Dis | Cluster (`N=5,868`) AUROC (95% CI) | Cluster `@98%` Sens / Dis |
+|---|---|---|---|---|---|---|---|
+| `ce_b5` | 80.13% (30) | 50.41% | 49.66% | 0.7101 (0.6694, 0.7469) | 90.07% / 30.62% | 0.7045 (0.6615, 0.7429) | 89.93% / 29.58% |
+| `trust_b5` | 80.79% (29) | 50.04% | 49.29% | 0.7052 (0.6644, 0.7429) | 84.77% / 39.77% | 0.6997 (0.6568, 0.7391) | 84.56% / 38.57% |
+| `dinov2_rsna` | 94.04% (9) | 17.72% | 17.43% | 0.6301 (0.5856, 0.6727) | 98.01% / 9.66% | 0.6252 (0.5813, 0.6666) | 97.99% / 9.56% |
+| `resnet50_rsna` | 84.77% (23) | 19.89% | 19.78% | 0.6452 (0.5953, 0.6948) | 97.35% / 5.38% | 0.6363 (0.5852, 0.6860) | 97.32% / 5.03% |
+| `gmic_pretrained` | 93.38% (10) | 39.27% | 38.47% | 0.8554 (0.8205, 0.8883) | 97.35% / 24.69% | 0.8505 (0.8141, 0.8844) | 97.32% / 23.26% |
+| `nyu_fourview_pretrained` | 99.34% (1) | 15.98% | 15.60% | Excluded (4-view) | Excluded | 0.7890 (0.7524, 0.8242) | 100.00% / 1.87% |
+| `gmic_rsna_finetuned` | 92.05% (12) | 41.79% | 40.96% | 0.8637 (0.8286, 0.8965) | 96.03% / 33.65% | 0.8578 (0.8216, 0.8920) | 95.97% / 32.16% |
+| `nyu_fourview_rsna_finetuned` | 91.39% (13) | 35.89% | 35.22% | Excluded (4-view) | Excluded | 0.7816 (0.7377, 0.8229) | 96.64% / 14.08% |
+
+### Table S4. Experiment 2 — Original Pretrained Models (Category C Threshold-Independent Evaluation on NLBS)
+
+| Model ID | 4-View (`N=6,184`) AUROC (95% CI) | 4-View AUPRC (95% CI) | Full Cohort (`N=6,359`) AUROC | Cluster-Collapsed (`N=5,868`) AUROC |
+|---|---|---|---|---|
+| `gmic_pretrained` | 0.8541 (0.8187, 0.8874) | 0.3437 (0.2660, 0.4240) | 0.8554 (0.8205, 0.8883) | 0.8505 (0.8141, 0.8844) |
+| `glam_pretrained` | 0.8006 (0.7613, 0.8371) | 0.1163 (0.0891, 0.1608) | 0.8019 (0.7635, 0.8383) | 0.7953 (0.7556, 0.8325) |
+| `nyu_fourview_pretrained` | 0.7925 (0.7551, 0.8280) | 0.1490 (0.1066, 0.2118) | Excluded (4-view) | 0.7890 (0.7524, 0.8242) |
+| `end2end_cbis_ddsm` | 0.5292 (0.4796, 0.5783) | 0.0446 (0.0295, 0.0777) | 0.5286 (0.4782, 0.5777) | 0.5312 (0.4826, 0.5792) |
+
+### Table S5. Experiment 3 — CMMD (China) & LUMINA (Turkey) Diagnostic Stress Tests
+
+| Cohort | Model | AUROC (95% CI) | AUPRC (95% CI) | `@98%` Sens (Missed) | `@98%` Below-Thr | `@95%` Sens (Missed) |
+|---|---|---|---|---|---|---|
+| **CMMD 4-View** (`N=826`, 765 pos) | `ce_b5` | 0.6414 (0.5768, 0.7065) | 0.9583 (0.9430, 0.9719) | 48.76% (392) | 52.78% | 35.29% (495) |
+| **CMMD 4-View** | `trust_b5` | 0.6474 (0.5832, 0.7121) | 0.9588 (0.9437, 0.9724) | 45.36% (418) | 56.42% | 38.43% (471) |
+| **CMMD 4-View** | `dinov2_rsna` | 0.6567 (0.5810, 0.7285) | 0.9558 (0.9376, 0.9711) | 70.98% (222) | 30.75% | 59.08% (313) |
+| **CMMD 4-View** | `resnet50_rsna` | 0.4741 (0.4071, 0.5392) | 0.9303 (0.9074, 0.9511) | 99.35% (5) | 0.61% | 95.29% (36) |
+| **CMMD 4-View** | `gmic_rsna_finetuned` | 0.7059 (0.6520, 0.7574) | 0.9699 (0.9580, 0.9796) | 96.86% (24) | 3.51% | 93.07% (53) |
+| **CMMD 4-View** | `nyu_fourview_rsna_finetuned` | 0.7137 (0.6559, 0.7699) | 0.9674 (0.9505, 0.9801) | 92.94% (54) | 7.51% | 81.57% (141) |
+| **CMMD Full** (`N=1,775`, 1,310 pos) | `gmic_rsna_finetuned` | 0.7671 (0.7450, 0.7894) | 0.9075 (0.8929, 0.9211) | 94.81% (68) | 8.96% | 91.15% (116) |
+| **LUMINA Full** (`N=468`, 218 pos) | `ce_b5` | 0.6693 (0.6186, 0.7206) | 0.6654 (0.6017, 0.7345) | 95.87% (9) | 2.35% | 93.12% (15) |
+| **LUMINA Full** | `trust_b5` | 0.6708 (0.6201, 0.7230) | 0.6688 (0.6052, 0.7366) | 94.04% (13) | 3.42% | 93.12% (15) |
+| **LUMINA Full** | `dinov2_rsna` | 0.5730 (0.5216, 0.6241) | 0.5879 (0.5184, 0.6606) | 92.20% (17) | 6.62% | 86.70% (29) |
+| **LUMINA Full** | `resnet50_rsna` | 0.5753 (0.5209, 0.6274) | 0.5713 (0.5035, 0.6410) | 89.91% (22) | 10.68% | 77.52% (49) |
+| **LUMINA Full** | `gmic_rsna_finetuned` | 0.7426 (0.6943, 0.7879) | 0.7800 (0.7283, 0.8279) | 93.58% (14) | 5.34% | 91.74% (18) |
+
+### Table S6. Experiment 3 Expansion — IMDB India (4-View FFDM) & MIAS UK (Legacy Screen-Film)
+
+| Cohort & Subset | Model | AUROC (95% CI) | AUPRC | `@98%` TP/TN/FP/FN | `@98%` Sens | `@98%` Spec | `@95%` Sens (Missed) |
+|---|---|---|---|---|---|---|---:|
+| **IMDB A (`r2`, `N=223`)** | `ce_b5` / `trust_b5` | 0.5061 / 0.5040 | 0.8649 / 0.8634 | 175/3/28/17 / 170/3/28/22 | 91.15% / 88.54% | 9.68% / 9.68% | 83.85% (31) / 85.42% (28) |
+| **IMDB A (`r2`, `N=223`)** | `dinov2` / `resnet50` | 0.5204 / 0.5632 | 0.8822 / 0.8817 | 190/0/31/2 / 189/0/31/3 | 98.96% / 98.44% | 0.00% / 0.00% | 98.96% (2) / 89.58% (20) |
+| **IMDB A (`r2`, `N=223`)** | `gmic_ft` / `nyu_ft` | 0.5109 / 0.5576 | 0.8824 / 0.8909 | 185/0/31/7 / 191/0/31/1 | 96.35% / 99.48% | 0.00% / 0.00% | 91.67% (16) / 94.27% (11) |
+| **IMDB B (`r1+r2`, `N=1,663`)** | `ce_b5` / `trust_b5` | 0.5444 / 0.5421 | 0.1779 / 0.1773 | 235/168/1243/17 / 230/207/1204/22 | 93.25% / 91.27% | 11.91% / 14.67% | 87.70% (31) / 88.89% (28) |
+| **IMDB B (`r1+r2`, `N=1,663`)** | `dinov2` / `resnet50` | 0.5102 / 0.5182 | 0.1660 / 0.1760 | 250/5/1406/2 / 248/18/1393/4 | 99.21% / 98.41% | 0.35% / 1.28% | 99.21% (2) / 90.08% (25) |
+| **IMDB B (`r1+r2`, `N=1,663`)** | `gmic_ft` / `nyu_ft` | 0.5180 / 0.5154 | 0.1694 / 0.1661 | 244/60/1351/8 / 251/12/1399/1 | 96.83% / 99.60% | 4.25% / 0.85% | 92.86% (18) / 94.84% (13) |
+| **MIAS (`N=161`, 52 pos)** | `ce_b5` / `trust_b5` | 0.5258 / 0.5319 | 0.3426 / 0.3419 | 49/13/96/3 / 45/26/83/7 | 94.23% / 86.54% | 11.93% / 23.85% | 86.54% (7) / 86.54% (7) |
+| **MIAS (`N=161`, 52 pos)** | `dinov2` / `resnet50` | 0.5567 / 0.4486 | 0.3981 / 0.3064 | 4/101/8/48 / 34/33/76/18 | 7.69% / 65.38% | 92.66% / 30.28% | 5.77% (49) / 28.85% (37) |
+| **MIAS (`N=161`, 52 pos)** | `gmic_ft` / `nyu_ft` | 0.5453 / Excluded | 0.3965 / Excluded | 8/102/7/44 / Excluded | 15.38% / Excluded | 93.58% / Excluded | 13.46% (45) / Excluded |
+
+### Table S7. Complete 15-Pair NLBS Contrasts with Nominal and Holm-Bonferroni Adjusted P Values (`N = 6,184`)
+
+| Pairwise Contrast (A minus B) | ΔAUROC (95% CI) | ΔSens `@98%`, pp (95% CI) | McNemar Cancer (A only / B only) | Raw P (Sens) | Holm P (Sens) | ΔDis `@98%`, pp (95% CI) | Holm P (Dis) |
+|---|---|---|---:|---:|---:|---|---:|
+| `ce_b5` minus `trust_b5` | +0.0048 (+0.0005, +0.0090) | +5.28 (+1.90, +9.15) | 8 / 0 | 0.00781 | 0.0739 | -9.10 (-9.79, -8.40) | <1e-16 |
+| `ce_b5` minus `dinov2_rsna` | +0.0799 (+0.0275, +0.1299) | -7.87 (-13.33, -2.72) | 3 / 15 | 0.00754 | 0.0739 | +20.80 (+19.36, +22.20) | <1e-16 |
+| `ce_b5` minus `resnet50_rsna` | +0.0637 (+0.0079, +0.1191) | -7.21 (-12.26, -2.16) | 3 / 14 | 0.01273 | 0.0891 | +25.12 (+23.84, +26.37) | <1e-16 |
+| `ce_b5` minus `gmic_pretrained` | -0.1452 (-0.1866, -0.1014) | -7.25 (-12.27, -2.61) | 2 / 13 | 0.00739 | 0.0739 | +6.20 (+4.86, +7.54) | <1e-16 |
+| `ce_b5` minus `nyu_fourview_pretrained` | -0.0839 (-0.1276, -0.0418) | -9.87 (-15.00, -5.67) | 0 / 15 | 6.10e-05 | 0.00079 | +28.53 (+27.31, +29.72) | <1e-16 |
+| `trust_b5` minus `dinov2_rsna` | +0.0751 (+0.0232, +0.1265) | -13.15 (-20.00, -6.96) | 3 / 23 | 8.80e-05 | 0.00106 | +29.90 (+28.38, +31.39) | <1e-16 |
+| `trust_b5` minus `resnet50_rsna` | +0.0589 (+0.0016, +0.1140) | -12.50 (-18.98, -6.62) | 3 / 22 | 0.00016 | 0.00172 | +34.22 (+32.85, +35.57) | <1e-16 |
+| `trust_b5` minus `gmic_pretrained` | -0.1500 (-0.1916, -0.1065) | -12.53 (-18.44, -7.09) | 1 / 20 | 2.10e-05 | 0.00029 | +15.30 (+13.90, +16.65) | <1e-16 |
+| `trust_b5` minus `nyu_fourview_pretrained` | -0.0887 (-0.1334, -0.0460) | -15.16 (-21.28, -9.77) | 0 / 23 | 2.38e-07 | 3.58e-06 | +37.62 (+36.36, +38.90) | <1e-16 |
+| `dinov2_rsna` minus `resnet50_rsna` | -0.0162 (-0.0735, +0.0431) | +0.65 (-2.74, +3.97) | 4 / 3 | 1.00 | 1.00 | +4.32 (+3.38, +5.20) | <1e-16 |
+| `dinov2_rsna` minus `gmic_pretrained` | -0.2251 (-0.2812, -0.1706) | +0.62 (-3.11, +4.23) | 4 / 3 | 1.00 | 1.00 | -14.60 (-16.02, -13.19) | <1e-16 |
+| `dinov2_rsna` minus `nyu_fourview_pretrained` | -0.1638 (-0.2181, -0.1128) | -2.01 (-4.55, +0.00) | 0 / 3 | 0.25 | 1.00 | +7.72 (+6.91, +8.53) | <1e-16 |
+| `resnet50_rsna` minus `gmic_pretrained` | -0.2089 (-0.2670, -0.1500) | -0.04 (-3.80, +3.57) | 4 / 4 | 1.00 | 1.00 | -18.92 (-20.14, -17.71) | <1e-16 |
+| `resnet50_rsna` minus `nyu_fourview_pretrained` | -0.1476 (-0.2115, -0.0844) | -2.66 (-5.52, -0.62) | 0 / 4 | 0.125 | 0.75 | +3.41 (+2.70, +4.09) | <1e-16 |
+| `gmic_pretrained` minus `nyu_fourview_pretrained` | +0.0613 (+0.0264, +0.0971) | -2.63 (-5.56, -0.61) | 0 / 4 | 0.125 | 0.75 | +22.32 (+21.20, +23.43) | <1e-16 |
+
+### Table S8. Completed vs. Incomplete Ablations Disclosure
+
+| Category | Status | Scope |
+|---|---|---|
+| **Completed Comparisons** | Done | 6-model primary NLBS benchmark; Exp 3 cross-cohort stress tests (CMMD, LUMINA, IMDB, MIAS) |
+| **Completed Ablation-Style Analyses** | Done | Within-architecture RSNA fine-tuning (GMIC, NYU); CE vs TRUST objective on shared Mammo-CLIP backbone; Category C pretrained comparison; missed-cancer overlap; two-stage nested threshold uncertainty & Holm multiplicity audit |
+| **Incomplete Component Ablations** | Not Done | Multi-seed (3–5 seeds) repetitions; component-by-component TRUST loss ablation; controlled loss ablation across all architectures; systematic preprocessing ablation; leave-one-RSNA-site-out validation; prospective reader study |
+
+---
+
+## Supplementary Figures and Legends
+
+- **Figure S1 (`Figure_04_Confusion_Matrices.png`):** Six-model confusion matrices at frozen RSNA 98% thresholds on the NLBS four-view cohort (`N = 6,184`; `151` cancers).
+- **Figure S2 (`Figure_S2_Training_Regime_Comparison.png`):** Original pretrained versus RSNA-fine-tuned GMIC and NYU Four-View comparisons across AUROC, AUPRC, sensitivity, specificity, dismissal, and missed cancers (`N = 6,184`).
+- **Figure S3 (`Figure_09_Threshold_Comparison.png`):** Comparison of frozen RSNA 98% versus 95% sensitivity thresholds on NLBS (`N = 6,184`).
+- **Figure S4 (`Figure_12_Original_Pretrained_Models.png`):** Experiment 2 Category C threshold-independent AUROC and AUPRC comparison on NLBS (`N = 6,184`).
+- **Figure S5 (`Figure_S5_Missed_Cancer_Overlap.png`):** Missed-cancer overlap across the six primary models at frozen RSNA 98% thresholds (`151` cancers; `121/151` detected by all models).
+- **Figure S6 (`Figure_S6_Score_Shift_Diagnostics.png`):** Class-wise median score shifts (`NLBS - RSNA`) and two-sample Kolmogorov-Smirnov statistics comparing NLBS (`N = 6,184`) against RSNA `val_calib` (`N = 2,382`).
