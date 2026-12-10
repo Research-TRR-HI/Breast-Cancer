@@ -1,3 +1,9 @@
+# Session Summary — 2026-12-11 (Paper 1 Antigravity Manuscript v2.1 Correction, Statistical Reproducibility & Iterative QA)
+- **Antigravity v2.1 Iterative Revision (`manuscript/paper1/v2.1/` on `main`):**
+  - Built committed statistical reproducibility suite: `scripts/run_statistical_audit_v2_1.py`, `tests/test_statistical_audit_v2_1.py` (`5/5` unittest PASS), `reports/paper1/statistical_audit_v2_1/{stat_audit_v2_1.json,statistical_audit_v2_1_input_manifest.json,statistical_audit_v2_1_execution_log.md}` reproducing all `15`-pair McNemar + Holm-Bonferroni matrices (`seed=42`, `B=2,000` nested cluster bootstrap, exact Clopper-Pearson intervals).
+  - Fixed Table 4 Panel C (`NYU Four-View - End2End = +0.2633`, 95% CI `+0.2077 to +0.3200`), moved disjoint DINOv2 missed-cancer overlap out of GMIC-vs-NYU row, verified `26,157` images for `6,184` NLBS 4-view studies, fixed IMDB suffix-overlap vs independent-patient framing, updated Table S3 Exp 1 metrics, separated CMMD TCIA DOI from Cai et al. `Sci Data` 2023, expanded all `CLAIM 2024` (`44` items), `STROBE` (`22` items), and `STARD-AI 2025` (`30` mapped items) checklists to item-by-item verification, and repaired Figures 2, 4, and 5 at `600 dpi`.
+  - Audited via blind hostile `research` subagent (`85b244f7`) + XML `.docx` inspector (`96/100` final internal score, Hallucination Gate PASS) and packaged `Paper1_Submission_DOCX_v2.1_FINAL.zip` (`8` verified `.docx` files).
+
 # Session Summary — 2026-12-11 (Paper 1 Antigravity Manuscript v2 Revision & Statistical Audit)
 - **Antigravity v2 Revision (`manuscript/paper1/` on `main`):**
   - Cross-examined `gpt paper.zip` against Antigravity v1 and Tier 1 repository sources (`Paper1_Revision_Change_Log_v2.md`); kept v1 untouched and produced `Paper1_Full_Draft_v2.md` (`2,596` main words, `246` abstract words, `223`-char Summary Statement, `32` refs, `4` tables, `6` canonical repo figures).
@@ -36,6 +42,7 @@
 
 # history.md — Conversation Log History
 <!-- IMPORTANT FOR AGENTS: Always prepend new conversation log entries to the top of this list (most recent first). Do not append to the bottom. -->
+- **[2026-12-11] Convo ea087d2b**: Completed Paper 1 Antigravity v2.1 iterative audit-and-repair (`manuscript/paper1/v2.1/`), committed reproducible nested-bootstrap/Holm suite (`scripts/run_statistical_audit_v2_1.py`, `tests/test_statistical_audit_v2_1.py` `5/5` PASS), fixed Table 4/Table S3/Figures 2,4,5/checklists (`96/100` internal review score, Hallucination Gate PASS), and packaged `Paper1_Submission_DOCX_v2.1_FINAL.zip`.
 - **[2026-12-11] Convo ea087d2b**: Produced complete Paper 1 Antigravity v2 package (`8` `.docx` submission deliverables + `6` QC/audit `.md` files + `Paper1_Full_Draft_v2.md` & `Paper1_Supplementary_Materials_v2.md`), executed two-stage nested bootstrap & 15-pair Holm statistical audit, and preserved `gpt paper.zip` and `v1` untouched.
 - **[2026-12-10] Convo ea087d2b**: Authored complete Paper 1 manuscript package (`Paper1_Full_Draft_v1.md`, `Paper1_Supplementary_Materials_v1.md`, `Paper1_Evidence_and_Claim_Audit_v1.md`, `Paper1_Reviewer_Stress_Test_v1.md`, `Paper1_Author_Confirmation_Checklist_v1.md`, and 5 `.docx` submission files) on branch `manuscript/paper1-draft-v1`.
 - **[2026-12-10] Convo c1484b93**: Documentation, Memory, Billing & Consistency Audit on `docs/master-repo-cleanup` (`RESEARCH_DOCUMENTATION_INDEX.md`, canonical `Paper1_Complete_Manuscript_Dossier.md`, `old_trash/` archival, `paper1_bundle_sources/README.md`, `memory/*` sync, and `HISTORICAL` banners).
