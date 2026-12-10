@@ -1,3 +1,10 @@
+# Session Summary — 2026-12-11 (Paper 1 Antigravity Manuscript v2 Revision & Statistical Audit)
+- **Antigravity v2 Revision (`manuscript/paper1/` on `main`):**
+  - Cross-examined `gpt paper.zip` against Antigravity v1 and Tier 1 repository sources (`Paper1_Revision_Change_Log_v2.md`); kept v1 untouched and produced `Paper1_Full_Draft_v2.md` (`2,596` main words, `246` abstract words, `223`-char Summary Statement, `32` refs, `4` tables, `6` canonical repo figures).
+  - Fixed `"NL-Breast-Screening"` naming, removed arbitrary `10%` pass/fail threshold, added verified RSNA/NLBS ages from `datasets/`, corrected TRUST authorship (`Hajishafiezahramini P`), separated original NLBS ethics (`HREB #2025.020`) from pending local IRB, and added explicit no-reader-study disclosure.
+  - Executed zero-cost statistical audit on locked CSVs (`Paper1_Statistical_Audit_v2.md`): exact Clopper-Pearson 95% CI for NYU (`97.59%–100.00%`), cluster bootstrap CIs for Specificity & Dismissal, two-stage nested threshold-uncertainty bootstrap (`B=2,000`), and 15-pair Holm-Bonferroni correction (`ce_b5` vs `trust_b5` nominal `P=0.0078` -> Holm `P=0.074`).
+  - Built 8 v2 `.docx` deliverables (11-pt Arial, double-spaced, 1-in margins, tables on separate pages, plus `CLAIM 2024`, `STROBE`, and `STARD-AI 2025` checklists) and 6 QC `.md` audits (`93/100` internal review, Hallucination Gate PASS).
+
 # Session Summary — 2026-12-10 (Paper 1 Complete Manuscript Draft v1)
 - **Manuscript Package (`manuscript/paper1/` on `manuscript/paper1-draft-v1`):**
   - Authored `Paper1_Full_Draft_v1.md` (`2,655` main words <= `3,000`, `246` abstract words <= `250`, `246`-char Summary Statement <= `255`, `29` refs <= `35`, `4` main tables, `6` main figures), `Paper1_Supplementary_Materials_v1.md`, `Paper1_Evidence_and_Claim_Audit_v1.md`, `Paper1_Reviewer_Stress_Test_v1.md`, and `Paper1_Author_Confirmation_Checklist_v1.md`.
@@ -29,6 +36,7 @@
 
 # history.md — Conversation Log History
 <!-- IMPORTANT FOR AGENTS: Always prepend new conversation log entries to the top of this list (most recent first). Do not append to the bottom. -->
+- **[2026-12-11] Convo ea087d2b**: Produced complete Paper 1 Antigravity v2 package (`8` `.docx` submission deliverables + `6` QC/audit `.md` files + `Paper1_Full_Draft_v2.md` & `Paper1_Supplementary_Materials_v2.md`), executed two-stage nested bootstrap & 15-pair Holm statistical audit, and preserved `gpt paper.zip` and `v1` untouched.
 - **[2026-12-10] Convo ea087d2b**: Authored complete Paper 1 manuscript package (`Paper1_Full_Draft_v1.md`, `Paper1_Supplementary_Materials_v1.md`, `Paper1_Evidence_and_Claim_Audit_v1.md`, `Paper1_Reviewer_Stress_Test_v1.md`, `Paper1_Author_Confirmation_Checklist_v1.md`, and 5 `.docx` submission files) on branch `manuscript/paper1-draft-v1`.
 - **[2026-12-10] Convo c1484b93**: Documentation, Memory, Billing & Consistency Audit on `docs/master-repo-cleanup` (`RESEARCH_DOCUMENTATION_INDEX.md`, canonical `Paper1_Complete_Manuscript_Dossier.md`, `old_trash/` archival, `paper1_bundle_sources/README.md`, `memory/*` sync, and `HISTORICAL` banners).
 - **[2026-11-25] Convo 4ea0ac0d**: Phase 2 COMPLETE across Exp 1 (`$11.61`), Exp 2 (`$2.42`), and Exp 3 (`$4.84`) — cumulative `$22.51 <= $30.00` cap, `$0.00` billed, all predictions SHA-256 locked & evaluated.
