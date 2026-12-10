@@ -1,5 +1,0 @@
-model,AUROC,AUPRC,thresholded_metrics_available
-GMIC pretrained,0.8541,0.3437,No
-GLAM pretrained,0.8006,0.1163,No
-NYU four-view pretrained,0.7925,0.149,No
-End2End CBIS-DDSM,0.5292,0.0446,No
