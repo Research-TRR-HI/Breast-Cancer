@@ -1,3 +1,8 @@
+# Session Summary — 2026-12-10 (Paper 1 Complete Manuscript Draft v1)
+- **Manuscript Package (`manuscript/paper1/` on `manuscript/paper1-draft-v1`):**
+  - Authored `Paper1_Full_Draft_v1.md` (`2,655` main words <= `3,000`, `246` abstract words <= `250`, `246`-char Summary Statement <= `255`, `29` refs <= `35`, `4` main tables, `6` main figures), `Paper1_Supplementary_Materials_v1.md`, `Paper1_Evidence_and_Claim_Audit_v1.md`, `Paper1_Reviewer_Stress_Test_v1.md`, and `Paper1_Author_Confirmation_Checklist_v1.md`.
+  - Built 5 submission-ready Word documents (`Paper1_Manuscript_Anonymized_v1.docx`, `Paper1_Full_Title_Page_v1.docx`, `Paper1_Figures_v1.docx`, `Paper1_Supplementary_Materials_v1.docx`, `Paper1_Cover_Letter_v1.docx`).
+
 # Session Summary — 2026-12-10 (Documentation, Memory, Billing & Consistency Audit)
 - **Master Repo Cleanup (`docs/master-repo-cleanup`):**
   - Created [`RESEARCH_DOCUMENTATION_INDEX.md`](../RESEARCH_DOCUMENTATION_INDEX.md) establishing the 7-tier Source-of-Truth hierarchy and cataloging all protocols, locked reports, memory files, manuscript assets, and historical docs.
@@ -24,6 +29,7 @@
 
 # history.md — Conversation Log History
 <!-- IMPORTANT FOR AGENTS: Always prepend new conversation log entries to the top of this list (most recent first). Do not append to the bottom. -->
+- **[2026-12-10] Convo ea087d2b**: Authored complete Paper 1 manuscript package (`Paper1_Full_Draft_v1.md`, `Paper1_Supplementary_Materials_v1.md`, `Paper1_Evidence_and_Claim_Audit_v1.md`, `Paper1_Reviewer_Stress_Test_v1.md`, `Paper1_Author_Confirmation_Checklist_v1.md`, and 5 `.docx` submission files) on branch `manuscript/paper1-draft-v1`.
 - **[2026-12-10] Convo c1484b93**: Documentation, Memory, Billing & Consistency Audit on `docs/master-repo-cleanup` (`RESEARCH_DOCUMENTATION_INDEX.md`, canonical `Paper1_Complete_Manuscript_Dossier.md`, `old_trash/` archival, `paper1_bundle_sources/README.md`, `memory/*` sync, and `HISTORICAL` banners).
 - **[2026-11-25] Convo 4ea0ac0d**: Phase 2 COMPLETE across Exp 1 (`$11.61`), Exp 2 (`$2.42`), and Exp 3 (`$4.84`) — cumulative `$22.51 <= $30.00` cap, `$0.00` billed, all predictions SHA-256 locked & evaluated.
 - **[2026-11-25] Convo 4ea0ac0d**: Final Phase 2 Readiness Audit complete (`92` full / `14` specialist tests green, Exp 3 `--stage infer` fixed, `$30` budget reconciled at `~$22.74–$23.95` w/o IMDB, awaiting `GO PHASE 2`).
