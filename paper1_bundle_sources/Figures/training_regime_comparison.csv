@@ -1,5 +1,0 @@
-architecture,regime,AUROC,AUPRC,sensitivity_pct,specificity_pct,dismissal_pct,missed_cancers
-GMIC,Original pretrained,0.8541,0.3437,97.35,24.81,24.27,4
-GMIC,RSNA fine-tuned,0.8624,0.3345,96.03,33.88,33.15,6
-NYU four-view,Original pretrained,0.7925,0.149,100.0,1.99,1.94,0
-NYU four-view,RSNA fine-tuned,0.7846,0.1599,96.69,14.97,14.68,5
