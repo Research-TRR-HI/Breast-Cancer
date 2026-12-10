@@ -1,3 +1,6 @@
+> [!NOTE] HISTORICAL CONTEXT
+> This document is a **historical research design brief** (`2026-11-21`) preserved intact for provenance. Its "not yet run" and 6-model-only statements are superseded by completed computational experiments and expanded external evaluations. For current authoritative status and the 7-tier Source-of-Truth hierarchy, see [`RESEARCH_DOCUMENTATION_INDEX.md`](RESEARCH_DOCUMENTATION_INDEX.md), [`Paper1_Complete_Manuscript_Dossier.md`](Paper1_Complete_Manuscript_Dossier.md), and [`memory/state.md`](memory/state.md).
+
 # Paper 1 — Multi-Model External Validation of Breast Cancer Screening AI
 
 **Working title:** *Do Mammography AI Models Preserve High-Sensitivity Screening Decisions Across Hospitals? A Six-Model, Source-Frozen Threshold Benchmark*  
