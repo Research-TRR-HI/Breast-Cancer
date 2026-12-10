@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-10T07:44:38.002148+00:00",
+  "generator_script": "paper1_bundle_sources/generate_figures.py",
+  "validation_checks": {
+    "primary_nlbs_n_units": 6184,
+    "primary_nlbs_n_clusters": 5868,
+    "primary_nlbs_n_positive": 151,
+    "confusion_matrix_sum_verified": true,
+    "sensitivity_specificity_dismissal_verified": true,
+    "bootstrap_95ci_bounds_verified": true,
+    "exp1_vs_exp3_nlbs_cross_checked": true,
+    "missed_cancer_overlap_sum_verified": true
+  },
+  "source_reports": [
+    {
+      "path": "reports/paper1/six_model_final/six_model_summary.json",
+      "sha256": "94fa41cf54c5c11dccc5859b366319e2a3570b1665be4ed2cf3c83f6ff0743ae",
+      "schema_version": "paper1_external_validation_6model"
+    },
+    {
+      "path": "reports/paper1/expanded/exp1/gmic_rsna_finetuned_nlbs_evaluation.json",
+      "sha256": "8879606c5445e61dd3c41c830d1ae07a2f19c3c8302cfa7dbc321c94971bf07d",
+      "schema_version": "paper1_specialist_nlbs_eval_v1"
+    },
+    {
+      "path": "reports/paper1/expanded/exp1/nyu_fourview_rsna_finetuned_nlbs_evaluation.json",
+      "sha256": "21f46811834c774d993774be7b7da1cb5eb9c0547971d5be59fb649bf0b60265",
+      "schema_version": "paper1_specialist_nlbs_eval_v1"
+    },
+    {
+      "path": "reports/paper1/expanded/exp2/exp2_summary.json",
+      "sha256": "86d905e0b6767e5538d62415eae31eb82e551f70c85bddd43ab53c5752cae46c",
+      "schema_version": "paper1_exp2_summary_v1"
+    },
+    {
+      "path": "reports/paper1/expanded/exp3/eval/exp3_summary.json",
+      "sha256": "d56009063fb7c21fb8bf2dbd9800e5917d29801a5b450d4e78000aea8e1e7920",
+      "schema_version": "paper1_exp3_multi_dataset_eval_v1"
+    },
+    {
+      "path": "reports/paper1/expanded/exp3/imdb_mias/imdb_results.json",
+      "sha256": "00e0b80382016ead30a4a20a5138016b159573884f1c71e36838550ce9d8edd5",
+      "schema_version": "paper1_exp3_imdb_ffdm_4view_eval_v1"
+    },
+    {
+      "path": "reports/paper1/expanded/exp3/imdb_mias/mias_eval/exp3_summary.json",
+      "sha256": "8c601c5a096a2983eaa82dd00530f6e7b8bae07d927b3fd2ca797affc3e1dde8",
+      "schema_version": "paper1_exp3_multi_dataset_eval_v1"
+    }
+  ]
+}

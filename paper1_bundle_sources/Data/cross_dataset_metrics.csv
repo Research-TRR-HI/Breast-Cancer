@@ -1,61 +1,61 @@
 cohort,metric,model,value
 NLBS screening,AUROC,CE,0.7089
-NLBS screening,Sensitivity_at_RSNA_98_pct,CE,90.07
 NLBS screening,AUROC,TRUST-style,0.704
-NLBS screening,Sensitivity_at_RSNA_98_pct,TRUST-style,84.77
 NLBS screening,AUROC,DINOv2,0.6299
-NLBS screening,Sensitivity_at_RSNA_98_pct,DINOv2,98.01
 NLBS screening,AUROC,ResNet-50,0.6452
-NLBS screening,Sensitivity_at_RSNA_98_pct,ResNet-50,97.35
 NLBS screening,AUROC,GMIC RSNA-ft,0.8624
-NLBS screening,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,96.03
 NLBS screening,AUROC,NYU RSNA-ft,0.7846
+NLBS screening,Sensitivity_at_RSNA_98_pct,CE,90.07
+NLBS screening,Sensitivity_at_RSNA_98_pct,TRUST-style,84.77
+NLBS screening,Sensitivity_at_RSNA_98_pct,DINOv2,98.01
+NLBS screening,Sensitivity_at_RSNA_98_pct,ResNet-50,97.35
+NLBS screening,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,96.03
 NLBS screening,Sensitivity_at_RSNA_98_pct,NYU RSNA-ft,96.69
 CMMD diagnostic,AUROC,CE,0.6414
-CMMD diagnostic,Sensitivity_at_RSNA_98_pct,CE,48.76
 CMMD diagnostic,AUROC,TRUST-style,0.6474
-CMMD diagnostic,Sensitivity_at_RSNA_98_pct,TRUST-style,45.36
 CMMD diagnostic,AUROC,DINOv2,0.6567
-CMMD diagnostic,Sensitivity_at_RSNA_98_pct,DINOv2,70.98
 CMMD diagnostic,AUROC,ResNet-50,0.4741
-CMMD diagnostic,Sensitivity_at_RSNA_98_pct,ResNet-50,99.35
 CMMD diagnostic,AUROC,GMIC RSNA-ft,0.7059
-CMMD diagnostic,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,96.86
 CMMD diagnostic,AUROC,NYU RSNA-ft,0.7137
+CMMD diagnostic,Sensitivity_at_RSNA_98_pct,CE,48.76
+CMMD diagnostic,Sensitivity_at_RSNA_98_pct,TRUST-style,45.36
+CMMD diagnostic,Sensitivity_at_RSNA_98_pct,DINOv2,70.98
+CMMD diagnostic,Sensitivity_at_RSNA_98_pct,ResNet-50,99.35
+CMMD diagnostic,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,96.86
 CMMD diagnostic,Sensitivity_at_RSNA_98_pct,NYU RSNA-ft,92.94
 LUMINA diagnostic,AUROC,CE,0.6693
-LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,CE,95.87
 LUMINA diagnostic,AUROC,TRUST-style,0.6708
-LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,TRUST-style,94.04
 LUMINA diagnostic,AUROC,DINOv2,0.573
-LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,DINOv2,92.2
 LUMINA diagnostic,AUROC,ResNet-50,0.5753
-LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,ResNet-50,89.91
 LUMINA diagnostic,AUROC,GMIC RSNA-ft,0.7426
-LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,93.58
 LUMINA diagnostic,AUROC,NYU RSNA-ft,
+LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,CE,95.87
+LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,TRUST-style,94.04
+LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,DINOv2,92.2
+LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,ResNet-50,89.91
+LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,93.58
 LUMINA diagnostic,Sensitivity_at_RSNA_98_pct,NYU RSNA-ft,
 IMDB strict r2,AUROC,CE,0.5061
-IMDB strict r2,Sensitivity_at_RSNA_98_pct,CE,91.15
 IMDB strict r2,AUROC,TRUST-style,0.504
-IMDB strict r2,Sensitivity_at_RSNA_98_pct,TRUST-style,88.54
 IMDB strict r2,AUROC,DINOv2,0.5204
-IMDB strict r2,Sensitivity_at_RSNA_98_pct,DINOv2,98.96
 IMDB strict r2,AUROC,ResNet-50,0.5632
-IMDB strict r2,Sensitivity_at_RSNA_98_pct,ResNet-50,98.44
 IMDB strict r2,AUROC,GMIC RSNA-ft,0.5109
-IMDB strict r2,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,96.35
 IMDB strict r2,AUROC,NYU RSNA-ft,0.5576
+IMDB strict r2,Sensitivity_at_RSNA_98_pct,CE,91.15
+IMDB strict r2,Sensitivity_at_RSNA_98_pct,TRUST-style,88.54
+IMDB strict r2,Sensitivity_at_RSNA_98_pct,DINOv2,98.96
+IMDB strict r2,Sensitivity_at_RSNA_98_pct,ResNet-50,98.44
+IMDB strict r2,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,96.35
 IMDB strict r2,Sensitivity_at_RSNA_98_pct,NYU RSNA-ft,99.48
 MIAS legacy film,AUROC,CE,0.5258
-MIAS legacy film,Sensitivity_at_RSNA_98_pct,CE,94.23
 MIAS legacy film,AUROC,TRUST-style,0.5319
-MIAS legacy film,Sensitivity_at_RSNA_98_pct,TRUST-style,86.54
 MIAS legacy film,AUROC,DINOv2,0.5567
-MIAS legacy film,Sensitivity_at_RSNA_98_pct,DINOv2,7.69
 MIAS legacy film,AUROC,ResNet-50,0.4486
-MIAS legacy film,Sensitivity_at_RSNA_98_pct,ResNet-50,65.38
 MIAS legacy film,AUROC,GMIC RSNA-ft,0.5453
-MIAS legacy film,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,15.38
 MIAS legacy film,AUROC,NYU RSNA-ft,
+MIAS legacy film,Sensitivity_at_RSNA_98_pct,CE,94.23
+MIAS legacy film,Sensitivity_at_RSNA_98_pct,TRUST-style,86.54
+MIAS legacy film,Sensitivity_at_RSNA_98_pct,DINOv2,7.69
+MIAS legacy film,Sensitivity_at_RSNA_98_pct,ResNet-50,65.38
+MIAS legacy film,Sensitivity_at_RSNA_98_pct,GMIC RSNA-ft,15.38
 MIAS legacy film,Sensitivity_at_RSNA_98_pct,NYU RSNA-ft,

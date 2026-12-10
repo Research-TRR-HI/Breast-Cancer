@@ -11,19 +11,13 @@ We investigate **high-sensitivity case-level screening mammography triage (selec
 
 ---
 
-## Paper 1 — Multi-Model External Validation Benchmark
-- **Context Document:** [`Paper1_External_Validation_Research_Context.md`](../Paper1_External_Validation_Research_Context.md)
-- **Research Goal:** Evaluate whether six materially different screening-AI model configurations calibrated to empirical high-sensitivity targets (`98%` primary, `95%` secondary) using RSNA source labels preserve cancer sensitivity and dismissal utility on unseen Canadian screening exams (NLBS) with **zero Canadian cancer labels** used for model training, selection, or threshold choice, and diagnose failure mechanisms (ranking deterioration vs. score/threshold shift vs. cross-model missed-cancer overlap).
-- **Fixed Six-Model Cohort:**
-  1. `ce_b5` — Existing CE-only Mammo-CLIP EfficientNet-B5 head (Stage B completed).
-  2. `trust_b5` — Existing independent TRUST Mammo-CLIP B5 head (Stage B completed).
-  3. `gmic_pretrained` — Pretrained GMIC lesion-aware global/local ResNet-18 (Shen et al., 2021; `AGPL-3.0`).
-  4. `nyu_fourview_pretrained` — Pretrained NYU image-only four-view CNN (Wu et al., 2019/2020; `AGPL-3.0`).
-  5. `dinov2_rsna` — Frozen DINOv2 ViT backbone (`Apache-2.0`) + **newly RSNA-trained** cancer head (NOT a pretrained mammography detector).
-  6. `resnet50_rsna` — ImageNet-initialized ResNet-50 **fine-tuned on RSNA** for binary mammography cancer classification.
-- **Datasets:** RSNA (source training + operating calibration + corrected independent source test), NLBS (primary external test), optional IMDB India / additional screening cohort only if label verification & budget permit.
-- **Nature of Contribution:** Pure **evaluation, comparison, and failure-mechanism benchmarking** — **NO new algorithm**. Competes closely with MEDINFO 2025/2026 Meta-Repository and *Sensors* (June 2026); novelty & Q1 readiness are **NOT confirmed** (`MODIFY / INVESTIGATE`).
-- **Compute Constraint:** Maximum **~$30 USD** additional Modal spend (`NVIDIA L40S`); mandatory throughput/cost benchmarks before full runs and reuse of existing volumes/caches where compatible.
+## Paper 1 — Source-Calibrated Mammography AI External Evaluation Benchmark
+- **Canonical Dossier & Index:** [`Paper1_Complete_Manuscript_Dossier.md`](../Paper1_Complete_Manuscript_Dossier.md) & [`RESEARCH_DOCUMENTATION_INDEX.md`](../RESEARCH_DOCUMENTATION_INDEX.md) *(historical brief: [`Paper1_External_Validation_Research_Context.md`](../Paper1_External_Validation_Research_Context.md))*
+- **Governing Thesis:** *Beyond Cancer Detection: Can Mammography AI Reliably Dismiss Non-Cancer Examinations in Unseen Hospitals?*
+- **Working Title:** *External Evaluation of Source-Calibrated Mammography AI for High-Sensitivity Triage in a Canadian Screening Cohort.*
+- **Research Scope (Computational Phase Complete):** Evaluated 10 model configurations (primary 6-model benchmark + Exp 1 RSNA fine-tuned GMIC/NYU + Exp 2 original pretrained Category C models) across RSNA (`USA/Australia` source) and five external target countries: **NLBS** (`Canada`, **ONLY** population-screening cohort), **CMMD** (`China`), **LUMINA** (`Turkey`), **IMDB** (`India`), and **MIAS** (`UK` legacy digitized film), with zero target cancer labels used for training or threshold selection.
+- **Nature of Contribution:** Pure **retrospective evaluation, comparison, and failure-mechanism benchmarking** — **NO new algorithm**. Competes closely with MEDINFO 2025/2026 Meta-Repository, *Sensors* (June 2026), TRUST (`arXiv:2609.00300`), and Rothwell et al. (*Eur. Radiol.*, Nov 2026); Stage 7 statistical audit, adversarial novelty review, and manuscript writing remain pending.
+- **Compute Freeze:** All planned Paper 1 GPU/Modal runs are complete (`$0.00` payment-method charges via Starter credits/allowances; live balances `UNVERIFIED` — no new Modal calls permitted).
 
 ---
 

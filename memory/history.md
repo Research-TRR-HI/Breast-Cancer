@@ -1,3 +1,10 @@
+# Session Summary — 2026-12-10 (Documentation, Memory, Billing & Consistency Audit)
+- **Master Repo Cleanup (`docs/master-repo-cleanup`):**
+  - Created [`RESEARCH_DOCUMENTATION_INDEX.md`](../RESEARCH_DOCUMENTATION_INDEX.md) establishing the 7-tier Source-of-Truth hierarchy and cataloging all protocols, locked reports, memory files, manuscript assets, and historical docs.
+  - Updated canonical [`Paper1_Complete_Manuscript_Dossier.md`](../Paper1_Complete_Manuscript_Dossier.md) with the governing thesis, working manuscript title, NLBS Specificity alongside Overall Dismissal, explicit `6,359` vs `6,184` denominator separation, Statistical Audit (completed vs. pending Stage 7 tasks), Historical Modal Billing Ledger (credit-covered, `UNVERIFIED` live balance as of `2026-12-10`), and Paper 1 vs. Paper 2 boundary.
+  - Archived `Pasted text.txt`, `Paper1_Final_Research_Dossier.md`, and `Paper1_Complete_Manuscript_Dossier.md` (stub) into `old_trash/` with [`old_trash/README.md`](../old_trash/README.md), and updated [`paper1_bundle_sources/README.md`](../paper1_bundle_sources/README.md) to point directly to `../Paper1_Complete_Manuscript_Dossier.md`.
+  - Updated `memory/{index,purpose,state,history}.md` (resolved stale IMDB blocker, fixed target-country phrasing, separated Paper 1 Stage 7 vs Paper 2 Stage D) and added `HISTORICAL` banners to `Paper1_External_Validation_Research_Context.md` and `AnchorShift_Research_Context.md`.
+
 # Session Summary — 2026-11-26 (MIAS Complete + IMDB 6-Model Parallel Inference & Evaluation Complete)
 - **IMDB 6-Model Parallel Execution & Evaluation (`tigerwood697`, `N=1,665` 4-view FFDM, `0` fallbacks across all 6):**
   - Fixed FUSE PNG read bottleneck (`ThreadPoolExecutor(16)`) and ran all 6 models concurrently across 3 subagents (`--num-shards 4`), SHA-256 locking all `1,665` exams before outcome join (`$23.46` Ephemeral Apps total on `tigerwood697`, `$0.00` billed, `$6.54` free credits left, `0` running apps).
@@ -17,6 +24,7 @@
 
 # history.md — Conversation Log History
 <!-- IMPORTANT FOR AGENTS: Always prepend new conversation log entries to the top of this list (most recent first). Do not append to the bottom. -->
+- **[2026-12-10] Convo c1484b93**: Documentation, Memory, Billing & Consistency Audit on `docs/master-repo-cleanup` (`RESEARCH_DOCUMENTATION_INDEX.md`, canonical `Paper1_Complete_Manuscript_Dossier.md`, `old_trash/` archival, `paper1_bundle_sources/README.md`, `memory/*` sync, and `HISTORICAL` banners).
 - **[2026-11-25] Convo 4ea0ac0d**: Phase 2 COMPLETE across Exp 1 (`$11.61`), Exp 2 (`$2.42`), and Exp 3 (`$4.84`) — cumulative `$22.51 <= $30.00` cap, `$0.00` billed, all predictions SHA-256 locked & evaluated.
 - **[2026-11-25] Convo 4ea0ac0d**: Final Phase 2 Readiness Audit complete (`92` full / `14` specialist tests green, Exp 3 `--stage infer` fixed, `$30` budget reconciled at `~$22.74–$23.95` w/o IMDB, awaiting `GO PHASE 2`).
 - **[2026-11-24] Convo 4ea0ac0d**: Wave 2 + Wave 3 complete across Exp 1 (`dryousufmozumder`), Exp 2 (`tigerwood693`), and Exp 3 (`tigerwood697`) (`~$3.59` spend, `88` tests OK, committed & pushed to `main` `465d3d4`).

@@ -14,12 +14,19 @@
     - 6-model NLBS (`$0` reuse) + CMMD (`N=1,775` / `826` 4-view) + 5-model LUMINA (`N=468`, NYU hard-blocked): CMMD 4-view `nyu_fourview_rsna_finetuned` `0.7137`, `gmic_rsna_finetuned` `0.7059` (CMMD full `0.7671`), `dinov2_rsna` `0.6567`, `trust_b5` `0.6474`, `ce_b5` `0.6414`, `resnet50_rsna` `0.4741`; LUMINA `gmic_rsna_finetuned` `0.7426`, `trust_b5` `0.6708`, `ce_b5` `0.6693`.
 - [x] **MIAS UK (`legacy_film_exploratory`) Complete (`$0.19` GPU, `161` pairs / `52` pos):** Downloaded (`1.506 GiB`), rotated 90° upright (`322/322`, `0` fallbacks), evaluated 5 view-agnostic models (`nyu_fourview` hard-blocked): all collapse on digitized film (`AUROC 0.4486–0.5567`; `dinov2` `7.69%`, `gmic` `15.38%` @98%; `reports/paper1/expanded/exp3/imdb_mias/mias_results.md`).
 - [x] **IMDB India (`mixed_diagnostic_opportunistic`) 6-Model 4-View FFDM Complete (`N=1,665`, `0` fallbacks):** All 6 RSNA-trained models locked & evaluated across Analysis A (`N=284`: `61` `r1` + `223` `r2`) and Analysis B (`N=1,663`: `304` `r1` + `1,359` `r2`). Near-chance discrimination (`AUROC 0.5035–0.5515`) & upward score shift (`nyu` `99.60%` sens / `0.85%` spec; `dinov2` `99.21%` / `0.35%`; `ce_b5` `93.25%` / `11.91%`; `trust_b5` `91.27%` / `14.67%`). `tigerwood697` Ephemeral Apps `$23.46` (`$0.00` billed, `$6.54` free credits left, `0` running apps). See `reports/paper1/expanded/exp3/imdb_mias/final_external_expansion_summary.md`.
-- [x] **Paper 1 Complete Manuscript Dossier (`Paper1_Complete_Manuscript_Dossier.md`):** Synthesized all Stage A–C, Primary 6-Model, Exp 1–3, IMDB, and MIAS results into one paper-writing master reference.
-- [ ] **Stage 7 Manuscript Synthesis & Paper 2 (`AnchorShift`):** Ready for manuscript table/figure synthesis and Paper 2 Stage D UPA decision.
+- [x] **Paper 1 Complete Manuscript Dossier (`Paper1_Complete_Manuscript_Dossier.md`) & Documentation Cleanup (`2026-12-10`):** Consolidated governing thesis, working title, Specificity + Overall Dismissal metrics, `6,359` vs `6,184` denominator separation, statistical audit status, historical Modal billing ledger, `RESEARCH_DOCUMENTATION_INDEX.md` (7-tier hierarchy), and `old_trash/` archival.
+- [ ] **Paper 1 — Stage 7 Statistical Audit & Manuscript Preparation (Pending):**
+  - Multiplicity correction/justification across paired contrasts and multi-cohort comparisons.
+  - Source-threshold estimation uncertainty discussion (external CIs conditional on frozen RSNA `val_calib` thresholds).
+  - Adversarial novelty audit (against TRUST 2026, *Sensors* 2026, Meta-Repository 2025/2026, Rothwell et al. 2026), independent clinical/statistical review, and CLAIM (2024) / STARD-AI (2025) checklists.
+  - Final manuscript drafting for RSNA *Radiology: Artificial Intelligence* (all figures/tables regenerated from Tier 1 locked JSON/CSV artifacts).
+- [ ] **Paper 2 (`AnchorShift`) — Stage D UPA & Target-Label Reference (Pending / Separate Track):**
+  - Launch decision and execution of Stage D unlabeled-target adaptation (UPA reproduction + Protocol 3 target-label 20/80 oracle reference) remain strictly separate from Paper 1.
 
-## Last Session (Convo 0049effa-3768-43a3-b704-b6446823173b — `2026-11-26`)
-- Completed full external dataset expansion on `tigerwood697` (`0` running apps, `$0.00` billed): MIAS 5-model (`N=161`, `AUROC 0.4486–0.5567`) and IMDB 6-model 4-view FFDM (`N=1,665`, `AUROC 0.5035–0.5515`), with all predictions SHA-256 locked, Analysis A & B evaluated (`n_boot=2000`), and consolidated reports pushed to GitHub.
+## Last Session (Convo c1484b93-536b-4b83-b38d-34a0499d4b04 — `2026-12-10`)
+- Executed master documentation, memory, billing, and consistency audit on branch `docs/master-repo-cleanup`: created `RESEARCH_DOCUMENTATION_INDEX.md` (7-tier Source-of-Truth hierarchy) and `old_trash/README.md`, archived superseded dossier snapshots/duplicates into `old_trash/`, updated `Paper1_Complete_Manuscript_Dossier.md` (governing thesis, working title, NLBS Specificity + Dismissal + `6,359`/`6,184` separation, Statistical Audit, Historical Modal Billing Ledger), updated `paper1_bundle_sources/README.md` & `memory/*`, and added `HISTORICAL` banners to legacy context briefs.
 
 ## Current Blockers & Notes
-- **IMDB (Exp 3):** Pending user manual download from IBIA (`MAMOS_1000000004`, `MAMOS_1000000050`).
+- **Compute Freeze:** No new Modal CLI/API calls permitted; live Modal balances are `UNVERIFIED` as of `2026-12-10` (historical `$6.54` remaining on `tigerwood697` timestamped `2026-11-26`).
 - **Petrini (`blocked_upstream`) & Faster R-CNN (`disqualified`):** Permanently excluded from Exp 2.
+- **IMDB (`r1`/`r2`):** Complete (`N=1,665` 4-view FFDM); note `582` numeric ID collisions and `97.7%` of negatives lacking longitudinal follow-up (non-screening stress test only).

@@ -6,18 +6,26 @@
 
 ## Important production rule
 
-These are data-derived Matplotlib figures, not image-generation illustrations. No watermark is added. The figures were reconstructed from the available Paper 1 dossier summary and should be regenerated from the locked machine-readable CSV/JSON prediction artifacts before final submission. The manuscript must use the same denominator, threshold, and model configuration names as the final locked results.
+These are data-derived Matplotlib figures, not image-generation illustrations. No watermark is added. All figures and summary CSVs are generated **directly from the locked machine-readable JSON reports** under `reports/paper1/` by `generate_figures.py` (with strict denominator, confusion-matrix, and 95% CI assertions) and `generate_composites.py`, with full SHA-256 provenance recorded in `Data/figure_provenance.json`. The manuscript must use the same denominator, threshold, and model configuration names as the final locked results.
+
+## Directory layout
+
+- `Figures/Main/` — Main manuscript figures and two-panel composites (`Figure_01_Study_Design_and_Cohort_Flow_Composite.png`, `Figure_06_Cross_Cohort_Heatmaps_Composite.png`, plus individual panels).
+- `Figures/Supplementary/` — Supplementary figures (`Figure_04`, `Figure_S2`, `Figure_09`, `Figure_12`, `Figure_S5`, `Figure_S6`).
+- `Figures/Internal/` — Internal review contact sheet (`Figure_Contact_Sheet.png`).
+- `Data/` — Regenerated audited CSVs (`primary_nlbs_metrics.csv`, `cross_dataset_metrics.csv`, `training_regime_comparison.csv`, `original_pretrained_experiment2.csv`) and `figure_provenance.json`.
+- `old_trash/Figure_13_Exploratory_Rank_Summary_OPTIONAL.png` — Retired exploratory rank summary (excluded from manuscript).
 
 ## Recommended six-figure main-paper plan
 
 | Proposed main figure | File(s) | Placement | Narrative role | Recommendation |
 |---|---|---|---|---|
-| **Figure 1. Study design and cohort construction** | `Figure_01_Study_Workflow.png` + `Figure_02_NLBS_Cohort_Units.png` (combine as panels A/B) | Methods | Shows RSNA-only threshold selection, prediction locking, NLBS external testing, and exact NLBS linkage units. | Essential. The distinction between images, StudyUIDs, examinations, and clusters is particularly important. |
-| **Figure 2. Cancer sensitivity versus correct noncancer dismissal** | `Figure_03_Sensitivity_vs_Specificity.png` | Results, primary NLBS benchmark | Directly answers the revised thesis. X-axis is specificity, i.e. correct noncancer dismissal; Y-axis is cancer sensitivity. Bubble size represents AUROC. | Essential. Do not replace specificity with overall dismissal. |
-| **Figure 3. What is dismissed at the frozen threshold** | `Figure_11_Dismissal_Decomposition.png` | Results, primary NLBS benchmark | Separates correctly dismissed noncancer examinations (TN) from missed cancer examinations (FN). | Strong candidate. This makes the clinical trade-off concrete. |
-| **Figure 4. Source-to-target performance comparison** | `Figure_05_Source_to_Target_Comparison.png` | Results | Compares RSNA out-of-fold source estimates with NLBS external results for sensitivity and AUROC. | Strong candidate. Clearly label the source values as OOF estimates. |
-| **Figure 5. NLBS AUROC with 95% confidence intervals** | `Figure_10_AUROC_Forest.png` | Results | Shows discrimination with uncertainty rather than a ranking based only on point estimates. | Strong candidate. Use the same CI method described in Methods. |
-| **Figure 6. Cross-cohort stress-test heatmap** | `Figure_07_Cross_Dataset_AUROC.png` + `Figure_08_Cross_Dataset_Sensitivity.png` (combine as panels A/B) | Results or Supplement | Shows the broader external stress tests while keeping NLBS screening separate from diagnostic and legacy-film cohorts. | Optional in main paper; supplementary may be safer if the primary NLBS story is crowded. |
+| **Figure 1. Study design and cohort construction** | `Figures/Main/Figure_01_Study_Design_and_Cohort_Flow_Composite.png` (from `Figure_01_Study_Workflow.png` + `Figure_02_NLBS_Cohort_Units.png`) | Methods | Shows RSNA-only threshold selection, Stratum A vs Stratum B vs post-hoc Exp 1/2/3 disclosure, SHA-256 prediction locking, NLBS external testing, and exact NLBS linkage units. | Essential. The distinction between images, StudyUIDs, examinations, and clusters is particularly important. |
+| **Figure 2. Cancer sensitivity versus correct noncancer dismissal** | `Figures/Main/Figure_03_Sensitivity_vs_Specificity.png` | Results, primary NLBS benchmark | Directly answers the revised thesis. X-axis is specificity (`TN / 6,033`), i.e. correct noncancer dismissal; Y-axis is cancer sensitivity (`TP / 151`). Bubble size represents AUROC. | Essential. Do not replace specificity with overall dismissal. |
+| **Figure 3. What is dismissed at the frozen threshold** | `Figures/Main/Figure_11_Dismissal_Decomposition.png` | Results, primary NLBS benchmark | Separates correctly dismissed noncancer examinations (TN) from missed cancer examinations (FN). | Strong candidate. This makes the clinical trade-off concrete. |
+| **Figure 4. Source-to-target performance comparison** | `Figures/Main/Figure_05_Source_to_Target_Comparison.png` | Results | Compares RSNA 2-fold out-of-fold source estimates (`N = 2,382`; 97 positive) with NLBS external results (`N = 6,184`; 151 positive) for sensitivity and AUROC. | Strong candidate. Clearly label the source values as OOF estimates. |
+| **Figure 5. NLBS AUROC with 95% confidence intervals** | `Figures/Main/Figure_10_AUROC_Forest.png` | Results | Shows discrimination with bootstrap 95% CIs rather than a ranking based only on point estimates. | Strong candidate. Use the same CI method described in Methods. |
+| **Figure 6. Cross-cohort stress-test heatmap** | `Figures/Main/Figure_06_Cross_Cohort_Heatmaps_Composite.png` (from `Figure_07_Cross_Dataset_AUROC.png` + `Figure_08_Cross_Dataset_Sensitivity.png`) | Results or Supplement | Shows the broader external stress tests while keeping NLBS screening separate from diagnostic (CMMD, LUMINA), tertiary oncology (IMDB), and legacy-film (MIAS) cohorts, with unavailable combinations marked `N/A`. | Optional in main paper; supplementary may be safer if the primary NLBS story is crowded. |
 
 The journal's six-figure maximum was recorded in the prior author-instructions audit. Confirm the current instructions at submission.
 
@@ -25,11 +33,13 @@ The journal's six-figure maximum was recorded in the prior author-instructions a
 
 | Supplementary figure | File | Purpose | Caveat |
 |---|---|---|---|
-| S1. Six-model confusion matrices | `Figure_04_Confusion_Matrices.png` | Full TP/FN/FP/TN view at the RSNA-selected 98% threshold. | Counts are examination-level; report the clustered analysis separately. |
-| S2. Original versus RSNA-fine-tuned specialists | `Figure_06_Training_Regime_Comparison.png` | GMIC and NYU training-regime comparison across AUROC, AUPRC, sensitivity, specificity, dismissal, and missed cancers. | Retrospective single-checkpoint comparisons, not controlled causal ablations. |
-| S3. Secondary 95% versus primary 98% source thresholds | `Figure_09_Threshold_Comparison.png` | Shows operating-point sensitivity/dismissal changes. | A threshold sensitivity analysis; do not present it as an independent model. |
-| S4. Original pretrained models (Experiment 2) | `Figure_12_Original_Pretrained_Models.png` | Threshold-independent AUROC/AUPRC comparison of GMIC, GLAM, NYU, and End2End. | No compatible original threshold was available; do not add thresholded metrics. |
-| S5. Exploratory rank summary | `Figure_13_Exploratory_Rank_Summary_OPTIONAL.png` | Internal overview of point-estimate ranks. | **Not recommended for manuscript.** Raw metric ranks ignore uncertainty, clinical priorities, and metric dependence. |
+| S1. Six-model confusion matrices | `Figures/Supplementary/Figure_04_Confusion_Matrices.png` | Full TP/FN/FP/TN view at the RSNA-selected 98% threshold (`N = 6,184`; 151 positive). | Counts are examination-level; report the clustered analysis separately. |
+| S2. Original versus RSNA-fine-tuned specialists | `Figures/Supplementary/Figure_S2_Training_Regime_Comparison.png` | GMIC and NYU Exp 1 training-regime comparison across AUROC, AUPRC, sensitivity, specificity, dismissal, and missed cancers. | Retrospective single-checkpoint comparisons, not controlled causal ablations. |
+| S3. Secondary 95% versus primary 98% source thresholds | `Figures/Supplementary/Figure_09_Threshold_Comparison.png` | Shows operating-point sensitivity/dismissal changes. | A threshold sensitivity analysis; do not present it as an independent model. |
+| S4. Original pretrained models (Experiment 2, Category C) | `Figures/Supplementary/Figure_12_Original_Pretrained_Models.png` | Threshold-independent AUROC/AUPRC comparison of GMIC, GLAM, NYU, and End2End. | No compatible original threshold was available; do not add thresholded metrics. |
+| S5. Missed-cancer overlap at frozen 98% thresholds | `Figures/Supplementary/Figure_S5_Missed_Cancer_Overlap.png` | Pairwise Jaccard similarity and UpSet-style intersection counts of missed cancers across the 6 primary models (`151` cancers total). | Examination-level overlap; reflects model-specific errors at frozen RSNA 98% thresholds. |
+| S6. Score distribution shift diagnostics | `Figures/Supplementary/Figure_S6_Score_Shift_Diagnostics.png` | Class-wise median score shifts (`NLBS - RSNA`) and two-sample KS statistics quantifying domain shift. | Summarizes shift magnitude via quantiles and KS statistics; full density curves require per-exam scores. |
+| *(Retired)* Exploratory rank summary | `old_trash/Figure_13_Exploratory_Rank_Summary_OPTIONAL.png` | Retired internal overview of point-estimate ranks. | **Excluded from manuscript.** Raw metric ranks ignore uncertainty, clinical priorities, and metric dependence. |
 
 ## Suggested captions
 
@@ -49,7 +59,13 @@ The journal's six-figure maximum was recorded in the prior author-instructions a
 **Figure 5. AUROC for the six primary model configurations on NLBS, with 95% confidence intervals.** The dashed vertical line indicates chance-level discrimination. AUROC does not by itself establish preservation of a high-sensitivity operating point or useful noncancer dismissal.
 
 ### Figure 6
-**Figure 6. External-cohort discrimination and sensitivity at frozen RSNA 98% thresholds.** (A) AUROC. (B) Sensitivity. NLBS is the only external population-screening cohort; CMMD and LUMINA are diagnostic cohorts, IMDB is a tertiary-oncology/diagnostic cohort with limited negative follow-up, and MIAS is a legacy digitized-film stress test. Cohorts are not pooled.
+**Figure 6. External-cohort discrimination and sensitivity at frozen RSNA 98% thresholds.** (A) AUROC. (B) Sensitivity. NLBS (`N = 6,184`) is the only external population-screening cohort; CMMD (`N = 826` common 4-view) and LUMINA (`N = 468`) are diagnostic cohorts, IMDB (`N = 223` strict r2) is a tertiary-oncology/diagnostic cohort with limited negative follow-up, and MIAS (`N = 161`) is a legacy digitized-film stress test. Unavailable model/cohort combinations (NYU 4-view on LUMINA and MIAS) are marked `N/A`. Cohorts are not pooled.
+
+### Supplementary Figure S5
+**Figure S5. Missed-cancer overlap across the six primary models at frozen RSNA 98% thresholds (`N = 151` cancer-positive examinations).** (Left) Pairwise Jaccard similarity of missed cancers. (Right) Intersection counts across model combinations; 121/151 cancer-positive examinations were missed by none of the six models.
+
+### Supplementary Figure S6
+**Figure S6. Score distribution shift diagnostics comparing NLBS external (`N = 6,184`) against RSNA source OOF (`N = 2,382`).** (Left) Class-wise median score shift (`NLBS - RSNA`) for noncancer and cancer examinations. (Right) Two-sample Kolmogorov-Smirnov (KS) statistics quantifying distribution shift magnitude.
 
 ## What must not be generated from aggregate summaries
 
@@ -57,8 +73,7 @@ The following require locked per-examination scores or additional metadata and a
 
 - ROC and precision-recall curves;
 - calibration/reliability diagrams and ECE;
-- score-distribution or threshold-shift density plots;
-- patient-level UpSet/missed-cancer overlap plots;
+- full score-distribution density curves (only quantile shifts and KS statistics from `six_model_summary.json` are plotted in Figure S6);
 - age, density, scanner, or site subgroup figures;
 - Grad-CAM/saliency examples;
 - reader-workload or prospective workflow figures.

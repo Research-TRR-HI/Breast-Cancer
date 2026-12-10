@@ -1,17 +1,22 @@
 # Paper 1 — Complete Master Research & Manuscript Dossier
 
-**Last Updated:** `2026-11-26`  
+**Last Updated:** `2026-12-10`  
 **Repository:** `https://github.com/Research-TRR-HI/Breast-Cancer` (`main`)  
 **Related Study (Strictly Separate):** Paper 2 — *AnchorShift* (`AnchorShift_Research_Context.md`, Stage D unlabeled-target adaptation / UPA — NOT included in Paper 1 claims).  
 **Purpose:** Single self-contained, verified, end-to-end technical and empirical reference containing **every** protocol decision, dataset audit, model specification, cryptographic provenance hash, statistical result, 95% confidence interval, failure-mechanism analysis, limitation, and manuscript blueprint from Project Stage A through the final IMDB + MIAS external expansion.
 
 ---
 
-## 1. Manuscript Framing, Title Candidates & Scientific Boundaries
+## 1. Manuscript Framing, Governing Thesis, Working Title & Scientific Boundaries
 
-### 1.1 Candidate Manuscript Titles
-- **Primary Multi-Model Multi-Country Title:** *When High-Sensitivity Screening Mammography AI Fails to Transport: A Ten-Model, Five-Country External Benchmark of Source-Frozen Triage Decisions*
-- **Focused Screening-Triage Title:** *Discrimination Versus Threshold Stability in Cross-Hospital Breast Cancer Screening Triage: Benchmarking RSNA-Supervised and Pretrained Mammography Models Across Six Cohorts*
+### 1.1 Governing Thesis & Selected Working Manuscript Title
+- **Governing Thesis:** **Beyond Cancer Detection: Can Mammography AI Reliably Dismiss Non-Cancer Examinations in Unseen Hospitals?**
+  - We investigate whether existing mammography AI models can detect almost every cancer while also correctly identifying non-cancer examinations that could potentially be dismissed from unnecessary radiologist review, and how this ability changes when models are transferred to hospitals whose cancer labels were never used for training or threshold calibration.
+- **Selected Working Manuscript Title:** **External Evaluation of Source-Calibrated Mammography AI for High-Sensitivity Triage in a Canadian Screening Cohort.**
+- **Target Venue:** RSNA *Radiology: Artificial Intelligence* (Original Research).
+- **Alternative Multi-Cohort Framing Titles (Archived Candidates):**
+  - *When High-Sensitivity Screening Mammography AI Fails to Transport: A Ten-Model, Five-Country External Benchmark of Source-Frozen Triage Decisions*
+  - *Discrimination Versus Threshold Stability in Cross-Hospital Breast Cancer Screening Triage: Benchmarking RSNA-Supervised and Pretrained Mammography Models Across Six Cohorts*
 
 ### 1.2 Core Research Questions & Hypotheses
 1. **Primary Screening Triage Question (NLBS):** When materially different mammography AI architectures (Mammo-CLIP CE/TRUST, frozen DINOv2 + head, fine-tuned ResNet-50, and pretrained/RSNA-fine-tuned specialist architectures GMIC & NYU Four-View) are calibrated to empirical `98%` (primary) and `95%` (secondary) sensitivity targets using RSNA labels alone, do their frozen decision cutoffs (`score < tau` dismissed) preserve cancer sensitivity and dismissal utility on an unseen Canadian population-screening cohort (NLBS)?
@@ -24,7 +29,9 @@
   - Stage C (`ce_b5` `90.07%` and `trust_b5` `84.77%` @98% sensitivity on NLBS) was observed on `2026-11-20` before adding the 4 models in the primary 6-model benchmark (`2026-11-21`).
   - Primary 6-model NLBS results were observed on `2026-11-24` before launching the three-experiment expansion (`Exp 1–3`, `2026-11-24`–`2026-11-26`).
   - Disclose openly as **post-hoc protocol extensions** protected by strict label-blind inference manifests and pre-join SHA-256 prediction locks.
-- **Anti-Salami-Slicing Boundary:** Paper 1 contains **no new adaptation algorithm** (all adaptation methods — UPA, AnchorShift — belong strictly to Paper 2).
+- **Paper 1 vs. Paper 2 (`AnchorShift`) Boundary (Anti-Salami-Slicing):**
+  - **Paper 1** is strictly a retrospective, multi-model external evaluation and failure-mechanism benchmark. It introduces **no new algorithm**, **no unlabeled-target adaptation**, and **no target-label recalibration**.
+  - **Paper 2 (`AnchorShift`)** investigates unlabeled-target adaptation (e.g., UPA reproduction, Stage D) and target-label reference comparisons (`Protocol 2` / `Protocol 3`). Paper 2 claims, algorithms, and pending Stage D experiments are strictly excluded from Paper 1.
 - **Independent Implementation Disclosure:** `ce_b5` and `trust_b5` are our **independent PyTorch reproductions** of Mammo-CLIP (`b5-model-best-epoch-7.tar`) + TRUST loss (`arXiv:2609.00300`), evaluated **strictly zero-target-label** (`Protocol 1`), NOT the original authors' `Protocol 3` (which used 20% labeled NLBS cases for threshold recalibration).
 - **Screening vs Non-Screening Boundary:** **NLBS is our ONLY population-screening cohort.** CMMD, LUMINA, IMDB, and MIAS **must NEVER** be pooled with NLBS or used to claim clinical screening workload dismissal.
 
@@ -130,16 +137,21 @@
 
 ### 5.2 Primary Six-Model Benchmark + Exp 1 Fine-Tuned Specialists on NLBS (`N = 6,184` Common 4-View, `5,868` Clusters, `151` Cancers)
 
-| Model (Cohort / Regime) | NLBS AUROC (95% CI) | NLBS AUPRC (95% CI) | `@98%` Sens (95% CI) | Missed `@98%` | `@98%` Dismissal | CP99 UB `@98%` | `@95%` Sens (Missed) | `@95%` Dismissal |
-|---|---|---|---|---:|---|---|---|---:|
-| `ce_b5` *(Primary Stratum A)* | `0.7089` (`0.6668–0.7463`) | `0.0548` (`0.0418–0.0764`) | `90.07%` (`85.00–94.33%`) | **15** | `30.48%` | `1.41%` | `80.13%` (`30`) | `49.66%` |
-| `trust_b5` *(Primary Stratum A)* | `0.7040` (`0.6617–0.7423`) | `0.0539` (`0.0409–0.0747`) | `84.77%` (`78.72–90.23%`) | **23** | `39.57%` | `1.50%` | `80.79%` (`29`) | `49.29%` |
-| `dinov2_rsna` *(Primary Stratum A)* | `0.6299` (`0.5861–0.6710`) | `0.0425` (`0.0320–0.0628`) | **`98.01%`** (`95.45–100.00%`) | **3** | `9.67%` | `1.67%` | `94.04%` (`9`) | `17.43%` |
-| `resnet50_rsna` *(Primary Stratum A)* | `0.6452` (`0.5935–0.6941`) | `0.1039` (`0.0656–0.1597`) | `97.35%` (`94.48–99.38%`) | **4** | `5.35%` | `3.47%` | `84.77%` (`23`) | `19.78%` |
-| `gmic_pretrained` *(Primary Stratum B)* | `0.8541` (`0.8187–0.8874`) | `0.3437` (`0.2660–0.4240`) | `97.35%` (`94.44–99.39%`) | **4** | `24.27%` | `0.77%` | `93.38%` (`10`) | `38.47%` |
-| `nyu_fourview_pretrained` *(Primary Stratum B)* | `0.7925` (`0.7551–0.8280`) | `0.1490` (`0.1066–0.2118`) | **`100.00%`** (`100.00–100.00%`) | **0** | `1.94%` | `3.76%` | `99.34%` (`1`) | `15.60%` |
-| `gmic_rsna_finetuned` *(Exp 1)* | **`0.8624`** (`0.8273–0.8954`) | **`0.3345`** (`0.2563–0.4126`) | `96.03%` (`92.67–98.76%`) | **6** | **`33.15%`** | **`0.71%`** | `92.05%` (`12`) | `40.96%` |
-| `nyu_fourview_rsna_finetuned` *(Exp 1)* | `0.7846` (`0.7414–0.8251`) | `0.1599` (`0.1143–0.2227`) | `96.69%` (`93.46–99.32%`) | **5** | `14.68%` | `1.44%` | `91.39%` (`13`) | `35.22%` |
+> **Denominator & Metric Separation:**
+> - **Primary Matched 4-View Cohort (`N = 6,184`):** `6,184` matched 4-view StudyInstanceUID examinations (`5,868` patient-like clusters, `151` cancer-positive, `6,033` non-cancer). Required for head-to-head comparisons including `nyu_fourview_*`.
+> - **Full View-Agnostic Cohort (`N = 6,359`):** `6,359` unique StudyInstanceUID examinations (`5,942` clusters, `151` cancer-positive, `6,208` non-cancer). Used for view-agnostic sensitivity checks only; never merge `6,359` and `6,184` denominators in one unlabelled table.
+> - **Specificity vs. Overall Dismissal:** **Specificity** (`TN / (TN + FP)`) measures correct dismissal of non-cancer examinations. **Overall Dismissal** (`(TN + FN) / N`) measures all examinations below threshold, including missed cancers (`FN`). Never equate the two.
+
+| Model (Cohort / Regime) | NLBS AUROC (95% CI) | NLBS AUPRC (95% CI) | `@98%` Sens (95% CI) | Missed `@98%` | `@98%` Specificity | `@98%` Overall Dismissal | CP99 UB `@98%` | `@95%` Sens (Missed) | `@95%` Dismissal |
+|---|---|---|---|---:|---:|---:|---|---|---:|
+| `ce_b5` *(Primary Stratum A)* | `0.7089` (`0.6668–0.7463`) | `0.0548` (`0.0418–0.0764`) | `90.07%` (`85.00–94.33%`) | **15** | `31.00%` | `30.48%` | `1.41%` | `80.13%` (`30`) | `49.66%` |
+| `trust_b5` *(Primary Stratum A)* | `0.7040` (`0.6617–0.7423`) | `0.0539` (`0.0409–0.0747`) | `84.77%` (`78.72–90.23%`) | **23** | `40.18%` | `39.57%` | `1.50%` | `80.79%` (`29`) | `49.29%` |
+| `dinov2_rsna` *(Primary Stratum A)* | `0.6299` (`0.5861–0.6710`) | `0.0425` (`0.0320–0.0628`) | **`98.01%`** (`95.45–100.00%`) | **3** | `9.86%` | `9.67%` | `1.67%` | `94.04%` (`9`) | `17.43%` |
+| `resnet50_rsna` *(Primary Stratum A)* | `0.6452` (`0.5935–0.6941`) | `0.1039` (`0.0656–0.1597`) | `97.35%` (`94.48–99.38%`) | **4** | `5.42%` | `5.35%` | `3.47%` | `84.77%` (`23`) | `19.78%` |
+| `gmic_pretrained` *(Primary Stratum B)* | `0.8541` (`0.8187–0.8874`) | `0.3437` (`0.2660–0.4240`) | `97.35%` (`94.44–99.39%`) | **4** | `24.81%` | `24.27%` | `0.77%` | `93.38%` (`10`) | `38.47%` |
+| `nyu_fourview_pretrained` *(Primary Stratum B)* | `0.7925` (`0.7551–0.8280`) | `0.1490` (`0.1066–0.2118`) | **`100.00%`** (`100.00–100.00%`) | **0** | `1.99%` | `1.94%` | `3.76%` | `99.34%` (`1`) | `15.60%` |
+| `gmic_rsna_finetuned` *(Exp 1)* | **`0.8624`** (`0.8273–0.8954`) | **`0.3345`** (`0.2563–0.4126`) | `96.03%` (`92.67–98.76%`) | **6** | **`33.88%`** | **`33.15%`** | **`0.71%`** | `92.05%` (`12`) | `40.96%` |
+| `nyu_fourview_rsna_finetuned` *(Exp 1)* | `0.7846` (`0.7414–0.8251`) | `0.1599` (`0.1143–0.2227`) | `96.69%` (`93.46–99.32%`) | **5** | `14.97%` | `14.68%` | `1.44%` | `91.39%` (`13`) | `35.22%` |
 
 - **Full-Cohort Sensitivity (`N=6,359`, `5,942` clusters, `151` pos):** `ce_b5` `0.7101 / 90.07% / 30.62%`; `trust_b5` `0.7052 / 84.77% / 39.77%`; `dinov2_rsna` `0.6301 / 98.01% / 9.66%`; `resnet50_rsna` `0.6452 / 97.35% / 5.38%`; `gmic_pretrained` `0.8554 / 97.35% / 24.69%`; `gmic_rsna_finetuned` `0.8637 / 96.03% / 33.65%`.
 - **Cluster-Collapsed Sensitivity (`N=5,868` clusters, `149` pos):** `ce_b5` `0.7045 / 89.93%`; `trust_b5` `0.6997 / 84.56%`; `dinov2_rsna` `0.6252 / 97.99%`; `resnet50_rsna` `0.6363 / 97.32%`; `gmic_pretrained` `0.8505 / 97.32%`; `nyu_fourview_pretrained` `0.7890 / 100.00%`; `gmic_rsna_finetuned` `0.8578 / 95.97%`; `nyu_fourview_rsna_finetuned` `0.7816 / 96.64%`.
@@ -251,16 +263,38 @@
 
 ---
 
-## 7. Complete Modal Infrastructure, Billing & Verification Ledger
+## 7. Statistical Audit (Completed Analyses vs. Pending Publication Tasks)
 
-- **Pre-Expansion (Primary 6-Model + Exp 1–3 Phase 2 without IMDB/MIAS):** `$22.51 <= $30.00` planning cap (`$0.00` billed across `dryousufmozumder` `$11.61` Phase 2, `tigerwood693` `$2.42` Phase 2, `tigerwood697` `$4.84` Phase 2, plus `$3.64` Wave 2+3).
-- **IMDB + MIAS Expansion (`tigerwood697`, L40S / CPU):**
-  - Baseline `tigerwood697` Ephemeral Apps before expansion: `$9.94` -> Final Ephemeral Apps: **`$23.46`** (`+$13.52` expansion spend across 12,674-DICOM download + CPU cache + MIAS 5-model + initial 1-shard FUSE bottleneck + user-authorized 4-shard 6-model IMDB completion), **`$6.54` free Starter credits remaining**, `$5.45` Volumes covered by Free Storage, **`$0.00` billed**, `0` running apps.
+### 7.1 Completed Statistical & Integrity Analyses
+1. **2-Fold Patient-Disjoint OOF RSNA Evaluation:** Cross-fitted within `val_calib` (`N = 2,382` patients, `97` cancers; `fold_a` `49` pos / `fold_b` `48` pos) for independent source-side AUROC, AUPRC, and `@98%`/`@95%` sensitivity estimates.
+2. **2,000-Replicate Cluster Bootstrap CIs:** Stratified by `split_cluster_id` (`seed = 42`, `B = 2,000`) on NLBS (`5,868` clusters) and external cohorts, **conditional on the frozen RSNA source thresholds**.
+3. **Paired Model Comparisons & McNemar Tests:** Paired `delta_AUROC` CIs and exact McNemar sensitivity tests on the matched NLBS 4-view cohort (`N = 6,184`).
+4. **Cluster-Collapsed Sensitivity Analyses:** Re-evaluated at the `5,868`-cluster unit (`149` positive clusters) to confirm repeat-visit clustering does not alter conclusions.
+5. **Cryptographic Provenance & Label-Quarantine Locks:** Pre-join SHA-256 locks on all checkpoint files, label-free inference manifests, and examination-level predictions before joining protected target cancer outcomes.
+
+### 7.2 Pending Publication & Statistical Verification Tasks (Stage 7)
+1. **Multiplicity Correction / Justification:** Formal family-wise error rate or false-discovery-rate justification across paired model contrasts and multi-cohort comparisons.
+2. **Source-Threshold Estimation Uncertainty:** Explicit statistical discussion (and sensitivity framing) noting that reported external CIs are conditional on frozen thresholds estimated from finite RSNA `val_calib` (`97` positives) and do not propagate source-threshold estimation variance.
+3. **Independent Clinical & Statistical Review:** Breast-imaging radiologist review of clinically acceptable sensitivity/specificity/dismissal operating points, plus external biostatistician audit.
+4. **CLAIM (2024) & STARD-AI (2025) Checklist Verification:** Complete line-by-line reporting checklist verification prior to journal submission.
+5. **Multi-Seed Robustness Disclosure:** Explicitly report single-seed (`seed = 42`) training for RSNA-supervised models (3- or 5-seed repeats not executed).
+
+---
+
+## 8. Historical Modal Billing Ledger (Part 12) & Automated Verification
+
+> **Important Disclosure:** All Modal compute was **credit-covered** via Starter credits and free storage/egress allowances—**NOT "free"**. Current live Modal balances are **`UNVERIFIED`** as of `2026-12-10` (no new Modal CLI/API calls are permitted under the compute freeze).
+
+| Phase / Scope | Modal Workspace / Profile(s) | Execution Period | Incremental Compute Spend | Credits / Allowances Consumed | Remaining Credits (Timestamped) | Payment-Method Charged |
+|---|---|---|---:|---|---|---:|
+| **Pre-Expansion (Primary 6-Model + Exp 1–3 Phase 2, excl. IMDB/MIAS)** | `dryousufmozumder` (`$11.61` Phase 2), `tigerwood693` (`$2.42` Phase 2), `tigerwood697` (`$4.84` Phase 2), plus `$3.64` Wave 2+3 *(and earlier `hasinishrak2015` / `hasinishrak74001` Stage A–C / Primary runs)* | `2026-11-18` – `2026-11-25` | **`$22.51`** *(Phase 2 + Wave 2/3, within `$30.00` cap)* | Covered by Starter credits & free storage allowances | `dryousufmozumder` `~$13.95`, `tigerwood693` `~$21.20`, `tigerwood697` `~$19.71` *(as of `2026-11-25`)* | **`$0.00`** |
+| **IMDB + MIAS External Expansion (L40S / CPU)** | `tigerwood697` (`rsna-mammography-vol`, Volume v1) | `2026-11-26` | **`+$13.52`** *(`$9.94` baseline Ephemeral Apps -> `$23.46` final; exceeded `$5.50` target by `$8.02` after user-authorized 4-shard completion)* | `$23.46` Ephemeral Apps + `$5.45` Volumes (Free Storage `-$5.45`) + `$0.12` Network Egress (Allowance `-$0.12`) | **`$6.54`** free Starter credits remaining on `tigerwood697` *(as of **`2026-11-26`**, `0` running apps)* | **`$0.00`** |
+
 - **Automated Verification (`23/23` Exp 3/Quarantine + `92` Full Suite):** All prediction locks verified SHA-256 untouched before outcome join (`tests/test_paper1_exp3_universal.py` `14/14`, `tests/test_paper1_imdb_mias.py` `6/6`, `tests/test_stage_c_quarantine_and_eval.py` `3/3`).
 
 ---
 
-## 8. Manuscript Writing Blueprint (Tables, Figures & Limitations Checklist)
+## 9. Manuscript Writing Blueprint (Tables, Figures & Limitations Checklist)
 
 ### 8.1 Recommended Paper Tables & Figures
 - **Table 1:** Dataset & Clinical Spectrum Summary across RSNA, NLBS, CMMD, LUMINA, IMDB (`r1`/`r2`), and MIAS.
