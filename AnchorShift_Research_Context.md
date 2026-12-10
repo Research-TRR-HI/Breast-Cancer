@@ -1,3 +1,6 @@
+> [!NOTE] HISTORICAL CONTEXT
+> This document is a **historical research brief** (`2026-11-17`) preserved intact for provenance. Its "no experiments run so far" statement is superseded by completed Stage B/C baselines and Paper 1 experiments; Paper 2 (`AnchorShift` Stage D UPA) remains pending and strictly separate from Paper 1. For current authoritative status, see [`RESEARCH_DOCUMENTATION_INDEX.md`](RESEARCH_DOCUMENTATION_INDEX.md) and [`memory/state.md`](memory/state.md).
+
 # AnchorShift - Breast Cancer Screening AI Research Context
 
 **Document purpose:** A reusable project brief for future ChatGPT/Claude/Gemini sessions and solo execution.  
