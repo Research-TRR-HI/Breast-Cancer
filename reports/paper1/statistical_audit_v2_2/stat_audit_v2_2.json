@@ -1,0 +1,1219 @@
+{
+  "schema_version": "paper1_statistical_audit_v2_2",
+  "generated_at_utc": "2026-12-10T20:06:26.941816+00:00",
+  "seed": 42,
+  "n_boot": 2000,
+  "n_perm_dismissal": 50000,
+  "cohort": {
+    "n_exams": 6184,
+    "n_clusters": 5868,
+    "n_pos": 151,
+    "n_pos_clusters": 149,
+    "n_neg": 6033,
+    "rsna_val_calib_n": 2382,
+    "rsna_val_calib_pos": 97
+  },
+  "models": {
+    "ce_b5": {
+      "tau98": 0.0961934626102447,
+      "tau95": 0.124415136873722,
+      "auroc": 0.7088787606354894,
+      "auprc": 0.054805390907582796,
+      "tp": 136,
+      "fn": 15,
+      "tn": 1870,
+      "fp": 4163,
+      "sensitivity": 0.9006622516556292,
+      "specificity": 0.3099618763467595,
+      "overall_dismissal": 0.3048188874514877,
+      "false_omission_rate": 0.007957559681697613,
+      "cp99_ub_missed_prev": 0.01414302543486165,
+      "exact_cp95_sens_exam": {
+        "k": 136,
+        "n": 151,
+        "ci95_low": 0.8414534495793853,
+        "ci95_high": 0.9433278816312753
+      },
+      "cluster_all_retained_149": {
+        "k": 134,
+        "n": 149,
+        "rate": 0.8993288590604027,
+        "exact_cp95_low": 0.839397554291867,
+        "exact_cp95_high": 0.9425519710020638
+      },
+      "cond_cluster_boot_95ci": {
+        "auroc": {
+          "mean": 0.7090266115971929,
+          "ci95_low": 0.6668276819261758,
+          "ci95_high": 0.7462929361342014,
+          "point": 0.7088787606354894
+        },
+        "sens": {
+          "mean": 0.9012606992569487,
+          "ci95_low": 0.85,
+          "ci95_high": 0.9432724003596044,
+          "point": 0.9006622516556292
+        },
+        "spec": {
+          "mean": 0.30984624546139744,
+          "ci95_low": 0.2975253311076231,
+          "ci95_high": 0.3217265747387629,
+          "point": 0.3099618763467595
+        },
+        "dis": {
+          "mean": 0.30468818299944167,
+          "ci95_low": 0.29258370180205623,
+          "ci95_high": 0.31654736124710947,
+          "point": 0.3048188874514877
+        }
+      },
+      "nested_two_stage_boot_95ci": {
+        "n_valid_reps": 2000,
+        "tau": {
+          "mean": 0.10532808446511624,
+          "ci95_low": 0.0758498460054397,
+          "ci95_high": 0.1381022036075592
+        },
+        "sens": {
+          "mean": 0.8656468106445535,
+          "ci95_low": 0.7350860518354999,
+          "ci95_high": 0.9872611464968153
+        },
+        "spec": {
+          "mean": 0.36924957806447867,
+          "ci95_low": 0.15399969068717606,
+          "ci95_high": 0.5724493030383895
+        },
+        "dis": {
+          "mean": 0.36351116165646474,
+          "ci95_low": 0.15081524951328415,
+          "ci95_high": 0.5642399678653578
+        }
+      }
+    },
+    "trust_b5": {
+      "tau98": 0.1795480698347091,
+      "tau95": 0.1954631060361862,
+      "auroc": 0.7039955740118092,
+      "auprc": 0.053873806182616224,
+      "tp": 128,
+      "fn": 23,
+      "tn": 2424,
+      "fp": 3609,
+      "sensitivity": 0.847682119205298,
+      "specificity": 0.4017901541521631,
+      "overall_dismissal": 0.3956985769728331,
+      "false_omission_rate": 0.00939926440539436,
+      "cp99_ub_missed_prev": 0.01501311267519355,
+      "exact_cp95_sens_exam": {
+        "k": 128,
+        "n": 151,
+        "ci95_low": 0.7802651797137429,
+        "ci95_high": 0.9009264960838863
+      },
+      "cluster_all_retained_149": {
+        "k": 126,
+        "n": 149,
+        "rate": 0.8456375838926175,
+        "exact_cp95_low": 0.7774373193864994,
+        "exact_cp95_high": 0.8995602359215181
+      },
+      "cond_cluster_boot_95ci": {
+        "auroc": {
+          "mean": 0.7042113526613764,
+          "ci95_low": 0.6617420341780482,
+          "ci95_high": 0.7422891038300664,
+          "point": 0.7039955740118092
+        },
+        "sens": {
+          "mean": 0.8484274917663024,
+          "ci95_low": 0.7872306108442004,
+          "ci95_high": 0.9022988505747126,
+          "point": 0.847682119205298
+        },
+        "spec": {
+          "mean": 0.4017860857584233,
+          "ci95_low": 0.3890990980177459,
+          "ci95_high": 0.4148141658385797,
+          "point": 0.4017901541521631
+        },
+        "dis": {
+          "mean": 0.3956703186785838,
+          "ci95_low": 0.38313534528235016,
+          "ci95_high": 0.40830906013067614,
+          "point": 0.3956985769728331
+        }
+      },
+      "nested_two_stage_boot_95ci": {
+        "n_valid_reps": 2000,
+        "tau": {
+          "mean": 0.17919631290435792,
+          "ci95_low": 0.1369949877262115,
+          "ci95_high": 0.2306689918041229
+        },
+        "sens": {
+          "mean": 0.8485982691314121,
+          "ci95_low": 0.64734375,
+          "ci95_high": 0.9872611464968153
+        },
+        "spec": {
+          "mean": 0.39894511410643757,
+          "ci95_low": 0.14377791818470015,
+          "ci95_high": 0.6638883913265554
+        },
+        "dis": {
+          "mean": 0.3928978511350413,
+          "ci95_low": 0.14085629594804372,
+          "ci95_high": 0.6557647560758832
+        }
+      }
+    },
+    "dinov2_rsna": {
+      "tau98": 0.183435708284378,
+      "tau95": 0.2065157741308212,
+      "auroc": 0.6299316233123999,
+      "auprc": 0.04249079002979632,
+      "tp": 148,
+      "fn": 3,
+      "tn": 595,
+      "fp": 5438,
+      "sensitivity": 0.9801324503311258,
+      "specificity": 0.09862423338305984,
+      "overall_dismissal": 0.09670116429495472,
+      "false_omission_rate": 0.005016722408026756,
+      "cp99_ub_missed_prev": 0.01669918212331321,
+      "exact_cp95_sens_exam": {
+        "k": 148,
+        "n": 151,
+        "ci95_low": 0.9430382049240625,
+        "ci95_high": 0.9958839429039197
+      },
+      "cluster_all_retained_149": {
+        "k": 146,
+        "n": 149,
+        "rate": 0.9798657718120806,
+        "exact_cp95_low": 0.9422884495339634,
+        "exact_cp95_high": 0.9958284347497739
+      },
+      "cond_cluster_boot_95ci": {
+        "auroc": {
+          "mean": 0.6291309010431707,
+          "ci95_low": 0.5861201003082942,
+          "ci95_high": 0.6710135126606961,
+          "point": 0.6299316233123999
+        },
+        "sens": {
+          "mean": 0.9799207459178875,
+          "ci95_low": 0.9545454545454546,
+          "ci95_high": 1.0,
+          "point": 0.9801324503311258
+        },
+        "spec": {
+          "mean": 0.0985944590468397,
+          "ci95_low": 0.0908642643166371,
+          "ci95_high": 0.1061363817821624,
+          "point": 0.09862423338305984
+        },
+        "dis": {
+          "mean": 0.09667554375407159,
+          "ci95_low": 0.08913101221625139,
+          "ci95_high": 0.10402210300751898,
+          "point": 0.09670116429495472
+        }
+      },
+      "nested_two_stage_boot_95ci": {
+        "n_valid_reps": 2000,
+        "tau": {
+          "mean": 0.18647695633769035,
+          "ci95_low": 0.1736697107553482,
+          "ci95_high": 0.2243066430091858
+        },
+        "sens": {
+          "mean": 0.9715255074617568,
+          "ci95_low": 0.901927292656193,
+          "ci95_high": 1.0
+        },
+        "spec": {
+          "mean": 0.11038099735713765,
+          "ci95_low": 0.0687230667466754,
+          "ci95_high": 0.24358898973544396
+        },
+        "dis": {
+          "mean": 0.10838008647420481,
+          "ci95_low": 0.06715147665740019,
+          "ci95_high": 0.24050692489118564
+        }
+      }
+    },
+    "resnet50_rsna": {
+      "tau98": 0.0009927749633789,
+      "tau95": 0.0069313049316406,
+      "auroc": 0.645220053502645,
+      "auprc": 0.10385304182650892,
+      "tp": 147,
+      "fn": 4,
+      "tn": 327,
+      "fp": 5706,
+      "sensitivity": 0.9735099337748344,
+      "specificity": 0.05420188960716062,
+      "overall_dismissal": 0.05352522639068564,
+      "false_omission_rate": 0.012084592145015106,
+      "cp99_ub_missed_prev": 0.034658519413262576,
+      "exact_cp95_sens_exam": {
+        "k": 147,
+        "n": 151,
+        "ci95_low": 0.9335657573257512,
+        "ci95_high": 0.9927361922053501
+      },
+      "cluster_all_retained_149": {
+        "k": 145,
+        "n": 149,
+        "rate": 0.9731543624161074,
+        "exact_cp95_low": 0.932692792884092,
+        "exact_cp95_high": 0.9926380565090274
+      },
+      "cond_cluster_boot_95ci": {
+        "auroc": {
+          "mean": 0.6453114143543284,
+          "ci95_low": 0.5935153830657035,
+          "ci95_high": 0.6940825103962507,
+          "point": 0.645220053502645
+        },
+        "sens": {
+          "mean": 0.9733898930669732,
+          "ci95_low": 0.9448275862068966,
+          "ci95_high": 0.9938271604938271,
+          "point": 0.9735099337748344
+        },
+        "spec": {
+          "mean": 0.054164400021147176,
+          "ci95_low": 0.04829479879015861,
+          "ci95_high": 0.060129452290728046,
+          "point": 0.05420188960716062
+        },
+        "dis": {
+          "mean": 0.053491314438355295,
+          "ci95_low": 0.04772706205208624,
+          "ci95_high": 0.059494249682498446,
+          "point": 0.05352522639068564
+        }
+      },
+      "nested_two_stage_boot_95ci": {
+        "n_valid_reps": 2000,
+        "tau": {
+          "mean": 0.0023994522094726227,
+          "ci95_low": 0.00089693069458,
+          "ci95_high": 0.0070648193359375
+        },
+        "sens": {
+          "mean": 0.9402700879040119,
+          "ci95_low": 0.821644451006032,
+          "ci95_high": 0.9935064935064936
+        },
+        "spec": {
+          "mean": 0.09215683122382831,
+          "ci95_low": 0.04668951109004095,
+          "ci95_high": 0.2099867008375639
+        },
+        "dis": {
+          "mean": 0.09136423746580741,
+          "ci95_low": 0.04602193971968474,
+          "ci95_high": 0.20805109967143076
+        }
+      }
+    },
+    "gmic_pretrained": {
+      "tau98": 0.0288736540824174,
+      "tau95": 0.0466411337256431,
+      "auroc": 0.854124610448274,
+      "auprc": 0.34368540158282535,
+      "tp": 147,
+      "fn": 4,
+      "tn": 1497,
+      "fp": 4536,
+      "sensitivity": 0.9735099337748344,
+      "specificity": 0.24813525609149678,
+      "overall_dismissal": 0.24272315653298834,
+      "false_omission_rate": 0.002664890073284477,
+      "cp99_ub_missed_prev": 0.007711699298844192,
+      "exact_cp95_sens_exam": {
+        "k": 147,
+        "n": 151,
+        "ci95_low": 0.9335657573257512,
+        "ci95_high": 0.9927361922053501
+      },
+      "cluster_all_retained_149": {
+        "k": 145,
+        "n": 149,
+        "rate": 0.9731543624161074,
+        "exact_cp95_low": 0.932692792884092,
+        "exact_cp95_high": 0.9926380565090274
+      },
+      "cond_cluster_boot_95ci": {
+        "auroc": {
+          "mean": 0.8542109068020076,
+          "ci95_low": 0.8186902115883898,
+          "ci95_high": 0.8874380066225696,
+          "point": 0.854124610448274
+        },
+        "sens": {
+          "mean": 0.9737404988588765,
+          "ci95_low": 0.9444444444444444,
+          "ci95_high": 0.9939403066812705,
+          "point": 0.9735099337748344
+        },
+        "spec": {
+          "mean": 0.24810014200285124,
+          "ci95_low": 0.23652212336460368,
+          "ci95_high": 0.2592956679165739,
+          "point": 0.24813525609149678
+        },
+        "dis": {
+          "mean": 0.24268019044931352,
+          "ci95_low": 0.23128141439755373,
+          "ci95_high": 0.25375659914484355,
+          "point": 0.24272315653298834
+        }
+      },
+      "nested_two_stage_boot_95ci": {
+        "n_valid_reps": 2000,
+        "tau": {
+          "mean": 0.033053725624456944,
+          "ci95_low": 0.0179232526570558,
+          "ci95_high": 0.0716380551457405
+        },
+        "sens": {
+          "mean": 0.9598669155242767,
+          "ci95_low": 0.8937395833333334,
+          "ci95_high": 0.9936708860759493
+        },
+        "spec": {
+          "mean": 0.2754805077255731,
+          "ci95_low": 0.12555853263931713,
+          "ci95_high": 0.5362427532569815
+        },
+        "dis": {
+          "mean": 0.2697300945384355,
+          "ci95_low": 0.12284571844340182,
+          "ci95_high": 0.5267781682722766
+        }
+      }
+    },
+    "nyu_fourview_pretrained": {
+      "tau98": 0.02142770960927,
+      "tau95": 0.0349914357066154,
+      "auroc": 0.7924670383530757,
+      "auprc": 0.14897447867475128,
+      "tp": 151,
+      "fn": 0,
+      "tn": 120,
+      "fp": 5913,
+      "sensitivity": 1.0,
+      "specificity": 0.019890601690701143,
+      "overall_dismissal": 0.019404915912031046,
+      "false_omission_rate": 0.0,
+      "cp99_ub_missed_prev": 0.03764937360191145,
+      "exact_cp95_sens_exam": {
+        "k": 151,
+        "n": 151,
+        "ci95_low": 0.9758663238097742,
+        "ci95_high": 1.0
+      },
+      "cluster_all_retained_149": {
+        "k": 149,
+        "n": 149,
+        "rate": 1.0,
+        "exact_cp95_low": 0.97554637509441,
+        "exact_cp95_high": 1.0
+      },
+      "cond_cluster_boot_95ci": {
+        "auroc": {
+          "mean": 0.7928816005602595,
+          "ci95_low": 0.7550905982351327,
+          "ci95_high": 0.828043247991003,
+          "point": 0.7924670383530757
+        },
+        "sens": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "point": 1.0
+        },
+        "spec": {
+          "mean": 0.01991995381178584,
+          "ci95_low": 0.016368154761904764,
+          "ci95_high": 0.023664331141698285,
+          "point": 0.019890601690701143
+        },
+        "dis": {
+          "mean": 0.019433273868829832,
+          "ci95_low": 0.015947649422074498,
+          "ci95_high": 0.02311097776074217,
+          "point": 0.019404915912031046
+        }
+      },
+      "nested_two_stage_boot_95ci": {
+        "n_valid_reps": 2000,
+        "tau": {
+          "mean": 0.02706613714247937,
+          "ci95_low": 0.0211146492511034,
+          "ci95_high": 0.03980453312397
+        },
+        "sens": {
+          "mean": 0.9943440091891473,
+          "ci95_low": 0.9618122335679588,
+          "ci95_high": 1.0
+        },
+        "spec": {
+          "mean": 0.07666745428365067,
+          "ci95_low": 0.016190870382216865,
+          "ci95_high": 0.22418846256750288
+        },
+        "dis": {
+          "mean": 0.07493202748934163,
+          "ci95_low": 0.01585079283433702,
+          "ci95_high": 0.21938819533637752
+        }
+      }
+    }
+  },
+  "exp1_cluster_sensitivity": {
+    "gmic_rsna_finetuned": {
+      "tau98": 0.130207672715187,
+      "exam_retained_151": 145,
+      "cluster_all_retained_149": 143,
+      "rate": 0.959731543624161,
+      "exact_cp95_low": 0.9144151908319279,
+      "exact_cp95_high": 0.9850810689868794
+    },
+    "nyu_fourview_rsna_finetuned": {
+      "tau98": 0.0477315112948417,
+      "exam_retained_151": 146,
+      "cluster_all_retained_149": 144,
+      "rate": 0.9664429530201343,
+      "exact_cp95_low": 0.9234286386252977,
+      "exact_cp95_high": 0.9890159950297767
+    }
+  },
+  "paired_contrasts_15": {
+    "ce_b5_minus_trust_b5": {
+      "delta_auroc": {
+        "mean": 0.004815258935816529,
+        "ci95_low": 0.0004804220841593432,
+        "ci95_high": 0.009003035611739717,
+        "point": 0.004883186623680147
+      },
+      "delta_sens98": {
+        "mean": 0.05283320749064633,
+        "ci95_low": 0.01898734177215189,
+        "ci95_high": 0.09154929577464788,
+        "point": 0.052980132450331174
+      },
+      "delta_spec98": {
+        "mean": -0.09193984029702588,
+        "ci95_low": -0.09912295217607148,
+        "ci95_high": -0.08476093480058905,
+        "point": -0.09182827780540365
+      },
+      "delta_dis98": {
+        "mean": -0.09098213567914223,
+        "ci95_low": -0.09794649360160815,
+        "ci95_high": -0.08403532349078002,
+        "point": -0.0908796895213454
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 8,
+        "only_b_exams": 0,
+        "n_discordant_positive_clusters": 8,
+        "p_cluster_exact_raw": 0.0078125,
+        "p_cluster_exact_holm": 0.0738525390625
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 558,
+        "naive_discordant_exams": 564,
+        "obs_cluster_diff_sum": -562,
+        "sum_sc2": 576.0,
+        "design_effect": 1.0212765957446808,
+        "z_cluster": -23.416666666666668,
+        "p_cluster_z": 2.8910002422051437e-121,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 2.0237001695436005e-120
+      }
+    },
+    "ce_b5_minus_dinov2_rsna": {
+      "delta_auroc": {
+        "mean": 0.07989571055402214,
+        "ci95_low": 0.027511640748826355,
+        "ci95_high": 0.1299307840578018,
+        "point": 0.07894713732308944
+      },
+      "delta_sens98": {
+        "mean": -0.07866004666093869,
+        "ci95_low": -0.1333333333333333,
+        "ci95_high": -0.02720628792057369,
+        "point": -0.07947019867549665
+      },
+      "delta_spec98": {
+        "mean": 0.21125178641455766,
+        "ci95_low": 0.19664968293728277,
+        "ci95_high": 0.2252166461624623,
+        "point": 0.21133764296369964
+      },
+      "delta_dis98": {
+        "mean": 0.20801263924537006,
+        "ci95_low": 0.19356345998914354,
+        "ci95_high": 0.2220072166426712,
+        "point": 0.20811772315653299
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 3,
+        "only_b_exams": 15,
+        "n_discordant_positive_clusters": 18,
+        "p_cluster_exact_raw": 0.007537841796875,
+        "p_cluster_exact_holm": 0.0738525390625
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1950,
+        "naive_discordant_exams": 2039,
+        "obs_cluster_diff_sum": 1287,
+        "sum_sc2": 2265.0,
+        "design_effect": 1.1108386463952917,
+        "z_cluster": 27.04235089118278,
+        "p_cluster_z": 4.698629002051614e-161,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 3.7589032016412913e-160
+      }
+    },
+    "ce_b5_minus_resnet50_rsna": {
+      "delta_auroc": {
+        "mean": 0.06371519724286459,
+        "ci95_low": 0.007933772129541328,
+        "ci95_high": 0.1190749131057392,
+        "point": 0.06365870713284438
+      },
+      "delta_sens98": {
+        "mean": -0.07212919381002444,
+        "ci95_low": -0.12258361369483474,
+        "ci95_high": -0.02157508036124294,
+        "point": -0.07284768211920523
+      },
+      "delta_spec98": {
+        "mean": 0.2556818454402502,
+        "ci95_low": 0.2427350860452226,
+        "ci95_high": 0.2684151612638045,
+        "point": 0.2557599867395989
+      },
+      "delta_dis98": {
+        "mean": 0.25119686856108636,
+        "ci95_low": 0.23836630330491082,
+        "ci95_high": 0.2636634451360633,
+        "point": 0.2512936610608021
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 3,
+        "only_b_exams": 14,
+        "n_discordant_positive_clusters": 17,
+        "p_cluster_exact_raw": 0.012725830078125,
+        "p_cluster_exact_holm": 0.089080810546875
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1815,
+        "naive_discordant_exams": 1886,
+        "obs_cluster_diff_sum": 1554,
+        "sum_sc2": 2076.0,
+        "design_effect": 1.1007423117709438,
+        "z_cluster": 34.10651455748763,
+        "p_cluster_z": 5.90555542003056e-255,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 5.9055554200305605e-254
+      }
+    },
+    "ce_b5_minus_gmic_pretrained": {
+      "delta_auroc": {
+        "mean": -0.1451842952048146,
+        "ci95_low": -0.18662386608091783,
+        "ci95_high": -0.1014350973227706,
+        "point": -0.14524584981278466
+      },
+      "delta_sens98": {
+        "mean": -0.07247979960192763,
+        "ci95_low": -0.12271161198541829,
+        "ci95_high": -0.02614379084967322,
+        "point": -0.07284768211920523
+      },
+      "delta_spec98": {
+        "mean": 0.06174610345854614,
+        "ci95_low": 0.04817149214533815,
+        "ci95_high": 0.07534253548375375,
+        "point": 0.0618266202552627
+      },
+      "delta_dis98": {
+        "mean": 0.06200799255012813,
+        "ci95_low": 0.0486343928137755,
+        "ci95_high": 0.0753524550315994,
+        "point": 0.062095730918499376
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 2,
+        "only_b_exams": 13,
+        "n_discordant_positive_clusters": 15,
+        "p_cluster_exact_raw": 0.00738525390625,
+        "p_cluster_exact_holm": 0.0738525390625
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1785,
+        "naive_discordant_exams": 1836,
+        "obs_cluster_diff_sum": 384,
+        "sum_sc2": 1866.0,
+        "design_effect": 1.0163398692810457,
+        "z_cluster": 8.88946050323557,
+        "p_cluster_z": 6.140632786257145e-19,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 6.140632786257145e-19
+      }
+    },
+    "ce_b5_minus_nyu_fourview_pretrained": {
+      "delta_auroc": {
+        "mean": -0.08385498896306652,
+        "ci95_low": -0.12759934906820375,
+        "ci95_high": -0.04180622709924923,
+        "point": -0.08358827771758637
+      },
+      "delta_sens98": {
+        "mean": -0.09873930074305125,
+        "ci95_low": -0.15000000000000002,
+        "ci95_high": -0.056727599640395594,
+        "point": -0.09933774834437081
+      },
+      "delta_spec98": {
+        "mean": 0.28992629164961153,
+        "ci95_low": 0.27738166643001794,
+        "ci95_high": 0.30172728800162496,
+        "point": 0.2900712746560583
+      },
+      "delta_dis98": {
+        "mean": 0.28525490913061186,
+        "ci95_low": 0.2730513938690588,
+        "ci95_high": 0.29723637067534403,
+        "point": 0.2854139715394567
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 0,
+        "only_b_exams": 15,
+        "n_discordant_positive_clusters": 15,
+        "p_cluster_exact_raw": 6.103515625e-05,
+        "p_cluster_exact_holm": 0.00079345703125
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1750,
+        "naive_discordant_exams": 1823,
+        "obs_cluster_diff_sum": 1765,
+        "sum_sc2": 2041.0,
+        "design_effect": 1.1195831047723532,
+        "z_cluster": 39.06818246272426,
+        "p_cluster_z": 0.0,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 0.0
+      }
+    },
+    "trust_b5_minus_dinov2_rsna": {
+      "delta_auroc": {
+        "mean": 0.07508045161820562,
+        "ci95_low": 0.02320063069332699,
+        "ci95_high": 0.1265089858722079,
+        "point": 0.0740639506994093
+      },
+      "delta_sens98": {
+        "mean": -0.131493254151585,
+        "ci95_low": -0.19999999999999996,
+        "ci95_high": -0.06961585794655421,
+        "point": -0.13245033112582782
+      },
+      "delta_spec98": {
+        "mean": 0.30319162671158356,
+        "ci95_low": 0.2880024037344349,
+        "ci95_high": 0.31865895658300636,
+        "point": 0.3031659207691033
+      },
+      "delta_dis98": {
+        "mean": 0.29899477492451226,
+        "ci95_low": 0.2838214674537776,
+        "ci95_high": 0.3139264349286561,
+        "point": 0.2989974126778784
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 3,
+        "only_b_exams": 23,
+        "n_discordant_positive_clusters": 26,
+        "p_cluster_exact_raw": 8.797645568847656e-05,
+        "p_cluster_exact_holm": 0.0010557174682617188
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 2405,
+        "naive_discordant_exams": 2521,
+        "obs_cluster_diff_sum": 1849,
+        "sum_sc2": 2813.0,
+        "design_effect": 1.1158270527568426,
+        "z_cluster": 34.861979652783,
+        "p_cluster_z": 2.8033434208230515e-266,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 3.3640121049876616e-265
+      }
+    },
+    "trust_b5_minus_resnet50_rsna": {
+      "delta_auroc": {
+        "mean": 0.05889993830704806,
+        "ci95_low": 0.0016366618124157184,
+        "ci95_high": 0.11402119894890203,
+        "point": 0.058775520509164236
+      },
+      "delta_sens98": {
+        "mean": -0.12496240130067077,
+        "ci95_low": -0.1897810218978102,
+        "ci95_high": -0.06621624301066746,
+        "point": -0.1258278145695364
+      },
+      "delta_spec98": {
+        "mean": 0.3476216857372761,
+        "ci95_low": 0.3338313893328801,
+        "ci95_high": 0.36119533644329443,
+        "point": 0.3475882645450025
+      },
+      "delta_dis98": {
+        "mean": 0.34217900424022857,
+        "ci95_low": 0.32846052983046053,
+        "ci95_high": 0.3557468122342463,
+        "point": 0.3421733505821475
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 3,
+        "only_b_exams": 22,
+        "n_discordant_positive_clusters": 25,
+        "p_cluster_exact_raw": 0.00015652179718017578,
+        "p_cluster_exact_holm": 0.0017217397689819336
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 2296,
+        "naive_discordant_exams": 2394,
+        "obs_cluster_diff_sum": 2116,
+        "sum_sc2": 2656.0,
+        "design_effect": 1.1094402673350041,
+        "z_cluster": 41.05836280986501,
+        "p_cluster_z": 0.0,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 0.0
+      }
+    },
+    "trust_b5_minus_gmic_pretrained": {
+      "delta_auroc": {
+        "mean": -0.14999955414063113,
+        "ci95_low": -0.19162663639343971,
+        "ci95_high": -0.10654858590699466,
+        "point": -0.1501290364364648
+      },
+      "delta_sens98": {
+        "mean": -0.12531300709257395,
+        "ci95_low": -0.18440032928064837,
+        "ci95_high": -0.07092058971351985,
+        "point": -0.1258278145695364
+      },
+      "delta_spec98": {
+        "mean": 0.153685943755572,
+        "ci95_low": 0.1395805453605378,
+        "ci95_high": 0.16753177236504582,
+        "point": 0.15365489806066635
+      },
+      "delta_dis98": {
+        "mean": 0.15299012822927033,
+        "ci95_low": 0.1389923861979589,
+        "ci95_high": 0.16653182725214027,
+        "point": 0.15297542043984477
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 1,
+        "only_b_exams": 20,
+        "n_discordant_positive_clusters": 21,
+        "p_cluster_exact_raw": 2.09808349609375e-05,
+        "p_cluster_exact_holm": 0.000293731689453125
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1988,
+        "naive_discordant_exams": 2052,
+        "obs_cluster_diff_sum": 946,
+        "sum_sc2": 2096.0,
+        "design_effect": 1.0214424951267056,
+        "z_cluster": 20.663100940033548,
+        "p_cluster_z": 7.442777842886839e-95,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 4.4656667057321036e-94
+      }
+    },
+    "trust_b5_minus_nyu_fourview_pretrained": {
+      "delta_auroc": {
+        "mean": -0.08867024789888305,
+        "ci95_low": -0.13336950044891266,
+        "ci95_high": -0.045981836153768586,
+        "point": -0.08847146434126651
+      },
+      "delta_sens98": {
+        "mean": -0.15157250823369756,
+        "ci95_low": -0.21276938915579957,
+        "ci95_high": -0.0977011494252874,
+        "point": -0.152317880794702
+      },
+      "delta_spec98": {
+        "mean": 0.3818661319466374,
+        "ci95_low": 0.36903715572337276,
+        "ci95_high": 0.39504603041957714,
+        "point": 0.381899552461462
+      },
+      "delta_dis98": {
+        "mean": 0.376237044809754,
+        "ci95_low": 0.36359485554562315,
+        "ci95_high": 0.3889791129423696,
+        "point": 0.3762936610608021
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 0,
+        "only_b_exams": 23,
+        "n_discordant_positive_clusters": 23,
+        "p_cluster_exact_raw": 2.384185791015625e-07,
+        "p_cluster_exact_holm": 3.5762786865234375e-06
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 2262,
+        "naive_discordant_exams": 2363,
+        "obs_cluster_diff_sum": 2327,
+        "sum_sc2": 2655.0,
+        "design_effect": 1.1235717308506137,
+        "z_cluster": 45.16105933880024,
+        "p_cluster_z": 0.0,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 0.0
+      }
+    },
+    "dinov2_rsna_minus_resnet50_rsna": {
+      "delta_auroc": {
+        "mean": -0.01618051331115756,
+        "ci95_low": -0.07345084981496125,
+        "ci95_high": 0.043108655640433105,
+        "point": -0.015288430190245061
+      },
+      "delta_sens98": {
+        "mean": 0.006530852850914259,
+        "ci95_low": -0.02740677321156773,
+        "ci95_high": 0.03974172185430469,
+        "point": 0.0066225165562914245
+      },
+      "delta_spec98": {
+        "mean": 0.04443005902569251,
+        "ci95_low": 0.03495295935480913,
+        "ci95_high": 0.05349549211326326,
+        "point": 0.04442234377589922
+      },
+      "delta_dis98": {
+        "mean": 0.043184229315716284,
+        "ci95_low": 0.03379838495473175,
+        "ci95_high": 0.05201425896400528,
+        "point": 0.04317593790426908
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 4,
+        "only_b_exams": 3,
+        "n_discordant_positive_clusters": 7,
+        "p_cluster_exact_raw": 1.0,
+        "p_cluster_exact_holm": 1.0
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 811,
+        "naive_discordant_exams": 829,
+        "obs_cluster_diff_sum": 267,
+        "sum_sc2": 865.0,
+        "design_effect": 1.043425814234017,
+        "z_cluster": 9.078272352255913,
+        "p_cluster_z": 1.1031184325603337e-19,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 2.2062368651206674e-19
+      }
+    },
+    "dinov2_rsna_minus_gmic_pretrained": {
+      "delta_auroc": {
+        "mean": -0.22508000575883674,
+        "ci95_low": -0.2812326597550287,
+        "ci95_high": -0.17055388105474906,
+        "point": -0.2241929871358741
+      },
+      "delta_sens98": {
+        "mean": 0.0061802470590110814,
+        "ci95_low": -0.03106566662760259,
+        "ci95_high": 0.04225352112676062,
+        "point": 0.0066225165562914245
+      },
+      "delta_spec98": {
+        "mean": -0.14950568295601155,
+        "ci95_low": -0.16407427870039654,
+        "ci95_high": -0.1355074457843228,
+        "point": -0.14951102270843694
+      },
+      "delta_dis98": {
+        "mean": -0.14600464669524194,
+        "ci95_low": -0.1601550928164591,
+        "ci95_high": -0.1318946500345072,
+        "point": -0.14602199223803364
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 4,
+        "only_b_exams": 3,
+        "n_discordant_positive_clusters": 7,
+        "p_cluster_exact_raw": 1.0,
+        "p_cluster_exact_holm": 1.0
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1762,
+        "naive_discordant_exams": 1825,
+        "obs_cluster_diff_sum": -903,
+        "sum_sc2": 2007.0,
+        "design_effect": 1.0997260273972602,
+        "z_cluster": -20.156450858490995,
+        "p_cluster_z": 2.3623116579351706e-90,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 1.1811558289675853e-89
+      }
+    },
+    "dinov2_rsna_minus_nyu_fourview_pretrained": {
+      "delta_auroc": {
+        "mean": -0.16375069951708865,
+        "ci95_low": -0.21808397332565388,
+        "ci95_high": -0.11284401438875503,
+        "point": -0.1625354150406758
+      },
+      "delta_sens98": {
+        "mean": -0.020079254082112544,
+        "ci95_low": -0.045454545454545414,
+        "ci95_high": 0.0,
+        "point": -0.019867549668874163
+      },
+      "delta_spec98": {
+        "mean": 0.07867450523505386,
+        "ci95_low": 0.07048051290021591,
+        "ci95_high": 0.08698711196520653,
+        "point": 0.0787336316923587
+      },
+      "delta_dis98": {
+        "mean": 0.07724226988524174,
+        "ci95_low": 0.06912639080779708,
+        "ci95_high": 0.08532045373392128,
+        "point": 0.07729624838292368
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 0,
+        "only_b_exams": 3,
+        "n_discordant_positive_clusters": 3,
+        "p_cluster_exact_raw": 0.25,
+        "p_cluster_exact_holm": 1.0
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 660,
+        "naive_discordant_exams": 678,
+        "obs_cluster_diff_sum": 478,
+        "sum_sc2": 714.0,
+        "design_effect": 1.0530973451327434,
+        "z_cluster": 17.888700406706363,
+        "p_cluster_z": 1.4443782871833647e-71,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 5.777513148733459e-71
+      }
+    },
+    "resnet50_rsna_minus_gmic_pretrained": {
+      "delta_auroc": {
+        "mean": -0.20889949244767916,
+        "ci95_low": -0.2670495706358078,
+        "ci95_high": -0.15000250728569706,
+        "point": -0.20890455694562904
+      },
+      "delta_sens98": {
+        "mean": -0.0003506057919031773,
+        "ci95_low": -0.03797468354430378,
+        "ci95_high": 0.03571428571428581,
+        "point": 0.0
+      },
+      "delta_spec98": {
+        "mean": -0.19393574198170405,
+        "ci95_low": -0.20631925508032678,
+        "ci95_high": -0.18164646597318423,
+        "point": -0.19393336648433618
+      },
+      "delta_dis98": {
+        "mean": -0.1891888760109582,
+        "ci95_low": -0.2013630944545361,
+        "ci95_high": -0.17711837563228397,
+        "point": -0.1891979301423027
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 4,
+        "only_b_exams": 4,
+        "n_discordant_positive_clusters": 8,
+        "p_cluster_exact_raw": 1.0,
+        "p_cluster_exact_holm": 1.0
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1538,
+        "naive_discordant_exams": 1592,
+        "obs_cluster_diff_sum": -1170,
+        "sum_sc2": 1738.0,
+        "design_effect": 1.0917085427135678,
+        "z_cluster": -28.064736933533627,
+        "p_cluster_z": 2.6403742238568203e-173,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 2.3763368014711384e-172
+      }
+    },
+    "resnet50_rsna_minus_nyu_fourview_pretrained": {
+      "delta_auroc": {
+        "mean": -0.1475701862059311,
+        "ci95_low": -0.21153905040131088,
+        "ci95_high": -0.0844319232814322,
+        "point": -0.14724698485043075
+      },
+      "delta_sens98": {
+        "mean": -0.026610106933026807,
+        "ci95_low": -0.05517241379310345,
+        "ci95_high": -0.006172839506172867,
+        "point": -0.026490066225165587
+      },
+      "delta_spec98": {
+        "mean": 0.03424444620936133,
+        "ci95_low": 0.026973357603839152,
+        "ci95_high": 0.04110512042733324,
+        "point": 0.034311287916459474
+      },
+      "delta_dis98": {
+        "mean": 0.03405804056952546,
+        "ci95_low": 0.026952208607907337,
+        "ci95_high": 0.04087296075430264,
+        "point": 0.03412031047865459
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 0,
+        "only_b_exams": 4,
+        "n_discordant_positive_clusters": 4,
+        "p_cluster_exact_raw": 0.125,
+        "p_cluster_exact_holm": 0.75
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 434,
+        "naive_discordant_exams": 441,
+        "obs_cluster_diff_sum": 211,
+        "sum_sc2": 455.0,
+        "design_effect": 1.0317460317460319,
+        "z_cluster": 9.891832572802253,
+        "p_cluster_z": 4.516825723235774e-23,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 1.355047716970732e-22
+      }
+    },
+    "gmic_pretrained_minus_nyu_fourview_pretrained": {
+      "delta_auroc": {
+        "mean": 0.06132930624174809,
+        "ci95_low": 0.02635100817962851,
+        "ci95_high": 0.0971242371701742,
+        "point": 0.06165757209519829
+      },
+      "delta_sens98": {
+        "mean": -0.026259501141123628,
+        "ci95_low": -0.05555555555555558,
+        "ci95_high": -0.006059693318729505,
+        "point": -0.026490066225165587
+      },
+      "delta_spec98": {
+        "mean": 0.2281801881910654,
+        "ci95_low": 0.216596822821233,
+        "ci95_high": 0.2393925663408624,
+        "point": 0.22824465440079564
+      },
+      "delta_dis98": {
+        "mean": 0.22324691658048368,
+        "ci95_low": 0.2119561474180171,
+        "ci95_high": 0.23430503325113716,
+        "point": 0.2233182406209573
+      },
+      "cancer_retention_cluster_test": {
+        "only_a_exams": 0,
+        "only_b_exams": 4,
+        "n_discordant_positive_clusters": 4,
+        "p_cluster_exact_raw": 0.125,
+        "p_cluster_exact_holm": 0.75
+      },
+      "overall_dismissal_cluster_test": {
+        "n_discordant_clusters": 1394,
+        "naive_discordant_exams": 1447,
+        "obs_cluster_diff_sum": 1381,
+        "sum_sc2": 1609.0,
+        "design_effect": 1.111955770559779,
+        "z_cluster": 34.42830617389895,
+        "p_cluster_z": 9.511283719237112e-260,
+        "p_cluster_perm": 1.999960000799984e-05,
+        "n_perm": 50000,
+        "p_cluster_z_holm": 1.0462412091160824e-258
+      }
+    }
+  },
+  "descriptive_score_shifts": {
+    "ce_b5": {
+      "neg_median_shift": -0.09198634326457969,
+      "pos_median_shift": -0.2364552617073059,
+      "ks_neg_stat": 0.356812222781993,
+      "ks_pos_stat": 0.5538335495323274,
+      "ks_pvalues_omitted_due_to_nlbs_clustering": true
+    },
+    "trust_b5": {
+      "neg_median_shift": -0.0969503223896026,
+      "pos_median_shift": -0.19908788800239557,
+      "ks_neg_stat": 0.3798521697403885,
+      "ks_pos_stat": 0.5648938349149997,
+      "ks_pvalues_omitted_due_to_nlbs_clustering": true
+    },
+    "dinov2_rsna": {
+      "neg_median_shift": -0.019380122423171997,
+      "pos_median_shift": -0.02554759383201599,
+      "ks_neg_stat": 0.09933621826852385,
+      "ks_pos_stat": 0.16815730183655356,
+      "ks_pvalues_omitted_due_to_nlbs_clustering": true
+    },
+    "resnet50_rsna": {
+      "neg_median_shift": -0.0205078125,
+      "pos_median_shift": 0.03369140625,
+      "ks_neg_stat": 0.057923144078828294,
+      "ks_pos_stat": 0.12944630299720078,
+      "ks_pvalues_omitted_due_to_nlbs_clustering": true
+    },
+    "gmic_pretrained": {
+      "neg_median_shift": -0.017515346407890306,
+      "pos_median_shift": 0.1439566612243653,
+      "ks_neg_stat": 0.09210422182010612,
+      "ks_pos_stat": 0.1970369358913088,
+      "ks_pvalues_omitted_due_to_nlbs_clustering": true
+    },
+    "nyu_fourview_pretrained": {
+      "neg_median_shift": -0.0017749629914760937,
+      "pos_median_shift": -0.00402542948722831,
+      "ks_neg_stat": 0.022883839829152645,
+      "ks_pos_stat": 0.06622516556291391,
+      "ks_pvalues_omitted_due_to_nlbs_clustering": true
+    }
+  }
+}
