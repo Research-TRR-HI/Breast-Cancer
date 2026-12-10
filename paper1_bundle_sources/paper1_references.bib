@@ -1,0 +1,492 @@
+% ==============================================================================
+% Paper 1 — Verified Master BibTeX Library
+% Target Journal: Radiology: Artificial Intelligence (RSNA) — Original Research
+% Reference Ceiling: 35 references maximum in submitted manuscript
+% Active Primary Candidates: 32 entries (3 slots headroom below 35-ref ceiling)
+% Reserve Candidates: 8 entries (commented out below; uncomment only to swap)
+% Encoding: UTF-8
+% Verification: All DOIs, titles, authors, venues, and years verified against
+%               live bibliographic records; unverified DOIs are omitted (never
+%               fabricated) and documented in Paper1_Reference_Audit.md.
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% SECTION A: Clinical Screening Burden (Primary: 1)
+% ------------------------------------------------------------------------------
+
+@article{Bray2024GLOBOCAN,
+  author  = {Bray, Freddie and Laversanne, Mathieu and Sung, Hyuna and Ferlay, Jacques and Siegel, Rebecca L. and Soerjomataram, Isabelle and Jemal, Ahmedin},
+  title   = {Global cancer statistics 2022: {GLOBOCAN} estimates of incidence and mortality worldwide for 36 cancers in 185 countries},
+  journal = {CA: A Cancer Journal for Clinicians},
+  year    = {2024},
+  volume  = {74},
+  number  = {3},
+  pages   = {229--263},
+  doi     = {10.3322/caac.21834},
+  note    = {Primary candidate [Slot A: Clinical screening burden]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION B: Mammography AI & Screening Triage (Primary: 6)
+% ------------------------------------------------------------------------------
+
+@article{Dembrower2020Triaging,
+  author  = {Dembrower, Karin and W{\aa}hlin, Edward and Liu, Yiching and Salim, Mattias and Smith, Kevin and Lindholm, Pontus and Eklund, Martin and Strand, Fredrik},
+  title   = {Effect of artificial intelligence-based triaging of breast cancer screening mammograms on cancer detection and radiologist workload: a retrospective simulation study},
+  journal = {The Lancet Digital Health},
+  year    = {2020},
+  volume  = {2},
+  number  = {9},
+  pages   = {e468--e474},
+  doi     = {10.1016/S2589-7500(20)30185-0},
+  note    = {Primary candidate [Slot B: Landmark retrospective AI dismissal simulation]}
+}
+
+@article{Gommers2026MASAI,
+  author  = {Gommers, Jessie and Hernstr{\"o}m, Veronica and Josefsson, Viktoria and Sartor, Hanna and Schmidt, David and Hjelmgren, Annie and Larsson, Anna-Maria and Hofvind, Solveig and Andersson, Ingvar and Rosso, Aldana and Hagberg, Oskar and L{\aa}ng, Kristina},
+  title   = {Interval cancer, sensitivity, and specificity comparing {AI}-supported mammography screening with standard double reading without {AI} in the {MASAI} study: a randomised, controlled, non-inferiority, single-blinded, population-based, screening-accuracy trial},
+  journal = {The Lancet},
+  year    = {2026},
+  volume  = {407},
+  number  = {10527},
+  pages   = {505--514},
+  doi     = {10.1016/S0140-6736(25)02464-X},
+  note    = {Primary candidate [Slot B: Mature randomized screening evidence including interval cancers]}
+}
+
+@article{GrahamKnight2025External,
+  author  = {Graham-Knight, John Brandon and Liang, Pengkun and Lin, Wenna and Wright, Quinn and Shen, Hua and Mar, Colin and Sam, Janette and Rajapakshe, Rasika},
+  title   = {External Testing of a Commercial {AI} Algorithm for Breast Cancer Detection at Screening Mammography},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2025},
+  volume  = {7},
+  number  = {3},
+  pages   = {e240287},
+  doi     = {10.1148/ryai.240287},
+  note    = {Primary candidate [Slot B: Direct Canadian external screening evaluation comparator]}
+}
+
+@article{Tourasse2026SafetyNet,
+  author  = {Tourasse, Christophe and Mesurolle, Beno{\^i}t and Ottavy, Maud and Soler-Michel, Patricia and Taourel, Patrice},
+  title   = {{AI} as a Safety Net Reader for Mammograms Classified as Normal or Benign in the {French} Screening Program},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2026},
+  volume  = {8},
+  number  = {4},
+  pages   = {e250989},
+  doi     = {10.1148/ryai.250989},
+  note    = {Primary candidate [Slot B: AI in Brief; closest clinical motivation for low-risk triage]}
+}
+
+@article{Bernstein2026Automation,
+  author  = {Bernstein, Michael H. and Chung, Maggie and Yala, Adam and Baird, Grayson L.},
+  title   = {A novel statistical framework for quantifying risks and benefits of {AI} automation in screening mammography},
+  journal = {PLOS Digital Health},
+  year    = {2026},
+  volume  = {5},
+  number  = {2},
+  pages   = {e0001231},
+  doi     = {10.1371/journal.pdig.0001231},
+  note    = {Primary candidate [Slot B: Statistical risk-benefit framework for AI automation]}
+}
+
+@article{Rothwell2026EightModels,
+  author  = {Rothwell, Joshua and Hickman, Sarah E. and Payne, Nicholas R. and Kaggie, Joshua D. and Kilburn-Toppin, Fleur and Gilbert, Fiona J.},
+  title   = {Independent evaluation of eight deep learning breast cancer detection algorithms as a second reader and for triage in a {UK} breast screening cohort},
+  journal = {European Radiology},
+  year    = {2026},
+  doi     = {10.1007/s00330-026-12997-4},
+  note    = {Primary candidate [Slot B: Published online Nov 2026; closest multi-model triage competitor]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION C: Domain Shift, Calibration Mismatch & Threshold Transportability (Primary: 4)
+% ------------------------------------------------------------------------------
+
+@article{Schurz2025Mismatch,
+  author  = {Schurz, Haiko and Strand, Fredrik and others},
+  title   = {Simulating mismatch between calibration and target population in {AI} for mammography: the retrospective {VAIB} study},
+  journal = {npj Digital Medicine},
+  year    = {2025},
+  volume  = {8},
+  pages   = {259},
+  doi     = {10.1038/s41746-025-01623-0},
+  note    = {Primary candidate [Slot C: Direct precedent for calibration-population mismatch]}
+}
+
+@article{Lotter2025Acquisition,
+  author  = {Lotter, William and Hippe, Daniel S. and Oshiro, Thomas and Lowry, Kathryn P. and Milch, Hannah S. and Miglioretti, Diana L. and Elmore, Joann G. and Lee, Christoph I. and Hsu, William},
+  title   = {Influence of Mammography Acquisition Parameters on {AI} and Radiologist Interpretive Performance},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2025},
+  volume  = {7},
+  number  = {6},
+  pages   = {e240861},
+  doi     = {10.1148/ryai.240861},
+  note    = {Primary candidate [Slot C: Acquisition-related performance variation]}
+}
+
+@article{Roschewitz2023UPA,
+  author  = {Roschewitz, M{\'e}lanie and Khara, Galvin and Yearsley, Joe and Sharma, Nisha and James, Jonathan J. and Ambr{\'o}zay, {\'E}va and Heroux, Adam and others},
+  title   = {Automatic correction of performance drift under acquisition shift in medical image classification},
+  journal = {Nature Communications},
+  year    = {2023},
+  volume  = {14},
+  pages   = {6608},
+  doi     = {10.1038/s41467-023-42396-y},
+  note    = {Primary candidate [Slot C: Unsupervised Prediction Alignment (UPA) under acquisition shift]}
+}
+
+@misc{Shafie2026TRUST,
+  author        = {Shafie, Parham and Hamilton, Matthew and Kendall, Edward and Doyle, Gregory and Meruvia Pastor, Oscar},
+  title         = {{TRUST}: Threshold-Recalibrated Uncertainty-Safe Training for Certified Dismissal in Breast Cancer Screening},
+  year          = {2026},
+  eprint        = {2609.00300},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2609.00300},
+  note          = {Primary candidate [Slot C: arXiv preprint; no verified journal DOI]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION D: Multi-Model & Cross-Sensor Benchmarks (Primary: 2)
+% ------------------------------------------------------------------------------
+
+@article{Chledowski2025MetaRepo,
+  author  = {Ch{\l}{\k{e}}dowski, Jakub and Stadnick, Benjamin and Witowski, Jan and Rajiv, Vishwaesh and Shamout, Farah E. and Cho, Kyunghyun and Geras, Krzysztof J.},
+  title   = {Meta-Repository of Screening Mammography Classifiers},
+  journal = {Studies in Health Technology and Informatics},
+  year    = {2025},
+  volume  = {329},
+  pages   = {1884--1885},
+  doi     = {10.3233/SHTI251263},
+  note    = {Primary candidate [Slot D: Existing multi-model mammography benchmark]}
+}
+
+@article{Gabbualoy2026CrossSensor,
+  author  = {Gabbualoy, Somprasonk and Phasukkit, Pattarapong and Tungjitkusolmun, Supan},
+  title   = {Cross-Sensor and Cross-Population Generalization of Deep Learning Models for Digital Mammography: A Controlled Four-Country Benchmark of Five Backbone Architectures with Statistical Significance Testing},
+  journal = {Sensors},
+  year    = {2026},
+  volume  = {26},
+  number  = {12},
+  pages   = {3911},
+  doi     = {10.3390/s26123911},
+  note    = {Primary candidate [Slot D: Existing cross-country and cross-sensor benchmark]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION E: Reporting Standards (Primary: 2)
+% ------------------------------------------------------------------------------
+
+@article{Tejani2024CLAIM,
+  author  = {Tejani, Ali S. and Klontzas, Michail E. and Gatti, Anthony A. and Mongan, John T. and Moy, Linda and Park, Seong Ho and Kahn, Charles E., Jr.},
+  title   = {Checklist for Artificial Intelligence in Medical Imaging ({CLAIM}): 2024 Update},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2024},
+  volume  = {6},
+  number  = {4},
+  pages   = {e240300},
+  doi     = {10.1148/ryai.240300},
+  note    = {Primary candidate [Slot E: Reporting standard]}
+}
+
+@article{Sounderajah2025STARDAI,
+  author  = {Sounderajah, Viknesh and Guni, Ahmad and Liu, Xiaoxuan and Collins, Gary S. and Karthikesalingam, Alan and Markar, Sheraz R. and Golub, Robert M. and Denniston, Alastair K. and Shetty, Shravya and Moher, David and Bossuyt, Patrick M. and Darzi, Ara and Ashrafian, Hutan},
+  title   = {The {STARD-AI} reporting guideline for diagnostic accuracy studies using artificial intelligence},
+  journal = {Nature Medicine},
+  year    = {2025},
+  volume  = {31},
+  number  = {10},
+  pages   = {3283--3289},
+  doi     = {10.1038/s41591-025-03953-8},
+  note    = {Primary candidate [Slot E: Reporting standard]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION F: Dataset Provenance (Primary: 8 — covering all 6 dataset families)
+% ------------------------------------------------------------------------------
+
+@article{Trivedi2026RSNA,
+  author  = {Trivedi, Hari M. and Vazirabad, Maryam and Kitamura, Felipe C. and Chen, Yan and Frazer, Helen},
+  title   = {Open-Source Dataset for the {RSNA} Screening Mammography Cancer Detection Challenge},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2026},
+  volume  = {8},
+  number  = {2},
+  pages   = {e250375},
+  doi     = {10.1148/ryai.250375},
+  note    = {Primary candidate [Slot F: RSNA-SMBC dataset description paper]}
+}
+
+@misc{RSNA2024Dataset,
+  author       = {{Radiological Society of North America}},
+  title        = {{RSNA} Screening Mammography Breast Cancer Detection ({RSNA-SMBC}) Dataset},
+  year         = {2024},
+  howpublished = {Dataset repository},
+  doi          = {10.1148/dataset.smbc.2024},
+  note         = {Primary candidate [Slot F: Official RSNA-SMBC imaging dataset DOI]}
+}
+
+@article{Kendall2025NLBS,
+  author  = {Kendall, Edward and others},
+  title   = {Full Field Digital Mammography Dataset from a Population Screening Program},
+  journal = {Scientific Data},
+  year    = {2025},
+  volume  = {12},
+  pages   = {1479},
+  doi     = {10.1038/s41597-025-05866-0},
+  note    = {Primary candidate [Slot F: NLBS primary external screening cohort]}
+}
+
+@misc{Cui2021CMMD,
+  author       = {Cui, Chunyan and Li, Li and Cai, Hongmin and Fan, Zhihao and Zhang, Ling and Dan, Tingting and Li, Jiao and Wang, Jinghua},
+  title        = {The {Chinese} Mammography Database ({CMMD}): An online mammography database with biopsy confirmed types for machine diagnosis of breast},
+  year         = {2021},
+  howpublished = {The Cancer Imaging Archive (TCIA)},
+  doi          = {10.7937/tcia.eqde-4b16},
+  note         = {Primary candidate [Slot F: Secondary diagnostic cohort CMMD]}
+}
+
+@inproceedings{Pan2026LUMINA,
+  author    = {Pan, Hongyi and Bagci, Ulas and others},
+  title     = {{LUMINA}: A Multi-Vendor Mammography Benchmark with Energy Harmonization Protocol},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026},
+  url       = {https://openaccess.thecvf.com/content/CVPR2026/html/Pan_LUMINA_A_Multi-Vendor_Mammography_Benchmark_with_Energy_Harmonization_Protocol_CVPR_2026_paper.html},
+  note      = {Primary candidate [Slot F: Secondary multi-vendor diagnostic cohort LUMINA; proceedings DOI UNVERIFIED]}
+}
+
+@article{Nagpal2026IMDB,
+  author  = {Nagpal, Ojasvi S. and Holla, Vivek and Chaturvedi, Kriti and Rangarajan, Krithika and others},
+  title   = {The {Indian} Mammography {DataBase} ({IMDB}): A Versioned Open Mammography Resource from a Screening-Naive {Indian} Population for Artificial Intelligence Research},
+  journal = {Machine Learning for Biomedical Imaging (MELBA)},
+  year    = {2026},
+  doi     = {10.59275/j.melba.2026-bd61},
+  note    = {Primary candidate [Slot F: Secondary tertiary-oncology/diagnostic cohort IMDB]}
+}
+
+@misc{MIAS2024Apollo,
+  author       = {Suckling, John and Parker, J. and Dance, D. R. and Astley, S. and Hutt, I. and Boggis, C. R. M. and Ricketts, I. and Stamatakis, E. and Cerneaz, N. and Kok, S.-L. and Taylor, P. and Betal, D. and Savage, J.},
+  title        = {The Mammographic Image Analysis Society ({MIAS}) Database of Digital Mammograms (Version 1.21)},
+  howpublished = {Apollo - University of Cambridge Repository},
+  doi          = {10.17863/CAM.105113},
+  note         = {Primary candidate [Slot F: Secondary legacy digitized-film cohort MIAS dataset DOI]}
+}
+
+@inproceedings{Suckling1994MIAS,
+  author    = {Suckling, John and Parker, J. and Dance, D. R. and Astley, S. and Hutt, I. and Boggis, C. R. M. and Ricketts, I. and Stamatakis, E. and Cerneaz, N. and Kok, S.-L. and Taylor, P. and Betal, D. and Savage, J.},
+  title     = {The Mammographic Image Analysis Society Digital Mammogram Database},
+  booktitle = {Excerpta Medica, International Congress Series},
+  year      = {1994},
+  volume    = {1069},
+  pages     = {375--378},
+  note      = {Primary candidate [Slot F: Original MIAS 1994 description]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION G: Model Architectures & Pretraining (Primary: 7)
+% ------------------------------------------------------------------------------
+
+@inproceedings{Ghosh2024MammoCLIP,
+  author    = {Ghosh, Shantanu and Poynton, Clare B. and Visweswaran, Shyam and Batmanghelich, Kayhan},
+  title     = {{Mammo-CLIP}: A Vision Language Foundation Model to Enhance Data Efficiency and Robustness in Mammography},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2024},
+  series    = {Lecture Notes in Computer Science},
+  year      = {2024},
+  volume    = {15012},
+  pages     = {632--642},
+  doi       = {10.1007/978-3-031-72390-2_59},
+  note      = {Primary candidate [Slot G: Shared EfficientNet-B5 vision-language backbone for CE and TRUST-style models]}
+}
+
+@article{Shen2021GMIC,
+  author  = {Shen, Yiqiu and Wu, Nan and Phang, Jason and Park, Jungkyu and Liu, Kangning and Tyagi, Sudarshini and Heacock, Laura and Kim, S. Gene and Moy, Linda and Cho, Kyunghyun and Geras, Krzysztof J.},
+  title   = {An interpretable classifier for high-resolution breast cancer screening images utilizing weakly supervised localization},
+  journal = {Medical Image Analysis},
+  year    = {2021},
+  volume  = {68},
+  pages   = {101908},
+  doi     = {10.1016/j.media.2020.101908},
+  note    = {Primary candidate [Slot G: GMIC architecture]}
+}
+
+@article{Wu2020NYU,
+  author  = {Wu, Nan and Phang, Jason and Park, Jungkyu and Shen, Yiqiu and Huang, Zhe and Zorin, Masha and Jastrz{\k{e}}bski, Stanis{\l}aw and F{\'e}vry, Thibault and Katsnelson, Joe and Kim, Eric and Wolfson, Stacey and Parikh, Ujas and Gaddam, Sushma and Lin, Leng Leng Young and Ho, Kara and Weinstein, Joshua D. and Reig, Beatriu and Gao, Yiming and Toth, Hildegard and Pysarenko, Kristine and Lewin, Alana A. and Lee, Jiyon and Airola, Krystal and Mema, Eralda and Chung, Stephanie H. and Hwang, Esther and Samreen, Naziya and Kim, S. Gene and Heacock, Laura and Moy, Linda and Cho, Kyunghyun and Geras, Krzysztof J.},
+  title   = {Deep Neural Networks Improve Radiologists' Performance in Breast Cancer Screening},
+  journal = {IEEE Transactions on Medical Imaging},
+  year    = {2020},
+  volume  = {39},
+  number  = {4},
+  pages   = {1184--1194},
+  doi     = {10.1109/TMI.2019.2945514},
+  note    = {Primary candidate [Slot G: NYU Four-View architecture; published online Oct 2019, print Apr 2020]}
+}
+
+@inproceedings{Liu2021GLAM,
+  author    = {Liu, Kangning and Shen, Yiqiu and Wu, Nan and Ch{\l}{\k{e}}dowski, Jakub Piotr and Fernandez-Granda, Carlos and Geras, Krzysztof J.},
+  title     = {Weakly-supervised High-resolution Segmentation of Mammography Images for Breast Cancer Diagnosis},
+  booktitle = {Proceedings of the Fourth Conference on Medical Imaging with Deep Learning (MIDL)},
+  series    = {Proceedings of Machine Learning Research},
+  year      = {2021},
+  volume    = {143},
+  pages     = {451--472},
+  url       = {https://proceedings.mlr.press/v143/liu21b.html},
+  note      = {Primary candidate [Slot G: GLAM architecture; proceedings DOI UNVERIFIED]}
+}
+
+@article{Shen2019End2End,
+  author  = {Shen, Li and Margolies, Laurie R. and Rothstein, Joseph H. and Fluder, Eugene and McBride, Russell and Sieh, Weiva},
+  title   = {Deep Learning to Improve Breast Cancer Detection on Screening Mammography},
+  journal = {Scientific Reports},
+  year    = {2019},
+  volume  = {9},
+  pages   = {12495},
+  doi     = {10.1038/s41598-019-48995-4},
+  note    = {Primary candidate [Slot G: Shen End2End classifier]}
+}
+
+@article{Oquab2024DINOv2,
+  author  = {Oquab, Maxime and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Vo, Huy V. and Szafraniec, Marc and Khalidov, Vasil and Fernandez, Pierre and Haziza, Daniel and Massa, Francisco and El-Nouby, Alaaeldin and Assran, Mahmoud and Ballas, Nicolas and Galuba, Wojciech and Howes, Russell and Huang, Po-Yao and Li, Shang-Wen and Misra, Ishan and Rabbat, Michael and Sharma, Vasu and Synnaeve, Gabriel and Xu, Hu and Jegou, Herv{\'e} and Mairal, Julien and Labatut, Patrick and Joulin, Armand and Bojanowski, Piotr},
+  title   = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2304.07193},
+  note    = {Primary candidate [Slot G: DINOv2 backbone; also arXiv:2304.07193]}
+}
+
+@inproceedings{He2016ResNet,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2016},
+  pages     = {770--778},
+  doi       = {10.1109/CVPR.2016.90},
+  note      = {Primary candidate [Slot G: ResNet-50 backbone]}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION H: Statistical Methodology (Primary: 2)
+% ------------------------------------------------------------------------------
+
+@article{DeLong1988ROC,
+  author  = {DeLong, Elizabeth R. and DeLong, David M. and Clarke-Pearson, Daniel L.},
+  title   = {Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach},
+  journal = {Biometrics},
+  year    = {1988},
+  volume  = {44},
+  number  = {3},
+  pages   = {837--845},
+  doi     = {10.2307/2531595},
+  note    = {Primary candidate [Slot H: Paired AUROC comparison]}
+}
+
+@article{Clopper1934Binomial,
+  author  = {Clopper, C. J. and Pearson, E. S.},
+  title   = {The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial},
+  journal = {Biometrika},
+  year    = {1934},
+  volume  = {26},
+  number  = {4},
+  pages   = {404--413},
+  doi     = {10.1093/biomet/26.4.404},
+  note    = {Primary candidate [Slot H: Exact binomial confidence intervals]}
+}
+
+% ==============================================================================
+% RESERVE ENTRIES (8 entries — commented out to enforce <=35 reference ceiling)
+% Uncomment and swap with a primary entry only if needed during revision.
+% ==============================================================================
+
+% @article{McKinney2020Nature,
+%   author  = {McKinney, Scott Mayer and Sieniek, Marcin and Godbole, Varun and Godwin, Jonathan and Antropova, Natasha and Ashrafian, Hutan and Back, Trevor and Chesus, Mary and Corrado, Greg S. and Darzi, Ara and Etemadi, Mozziyar and Garcia-Vicente, Florencia and Gilbert, Fiona J. and Halling-Brown, Mark and Hassabis, Demis and Jansen, Sunny and Karthikesalingam, Alan and Kelly, Christopher J. and King, Dominic and Ledsam, Joseph R. and Melnick, David and Mostofi, Hormuz and Peng, Lily and Reicher, Joshua Joshua and Romera-Paredes, Bernardino and Sidebottom, Richard and Suleyman, Mustafa and Tse, Daniel and Young, Kenneth C. and De Fauw, Jeffrey and Shetty, Shravya},
+%   title   = {International evaluation of an {AI} system for breast cancer screening},
+%   journal = {Nature},
+%   year    = {2020},
+%   volume  = {577},
+%   number  = {7788},
+%   pages   = {89--94},
+%   doi     = {10.1038/s41586-019-1799-6},
+%   note    = {Reserve candidate}
+% }
+
+% @article{Lang2023MASAI,
+%   author  = {L{\aa}ng, Kristina and Josefsson, Viktoria and Larsson, Anna-Maria and Larsson, Stefan and H{\"o}gberg, Charlotte and Sartor, Hanna and Hofvind, Solveig and Andersson, Ingvar and Rosso, Aldana},
+%   title   = {Artificial intelligence-supported screen reading versus standard double reading in the Mammography Screening with Artificial Intelligence trial ({MASAI}): a clinical safety analysis of a randomised, controlled, non-inferiority, single-blinded, screening accuracy study},
+%   journal = {The Lancet Oncology},
+%   year    = {2023},
+%   volume  = {24},
+%   number  = {8},
+%   pages   = {936--944},
+%   doi     = {10.1016/S1470-2045(23)00298-X},
+%   note    = {Reserve candidate [Superseded in primary list by Gommers2026MASAI]}
+% }
+
+% @article{Martiniussen2025Norway,
+%   author  = {Martiniussen, Marit A. and Larsen, Marthe and Hovda, Tone and Kristiansen, Merete U. and Dahl, Fredrik A. and Eikvil, Line and Brautaset, Olav and Bj{\o}rnerud, Atle and Kristensen, Vessela and Bergan, Marie B. and Hofvind, Solveig},
+%   title   = {Performance of Two Deep Learning-based {AI} Models for Breast Cancer Detection and Localization on Screening Mammograms from {BreastScreen Norway}},
+%   journal = {Radiology: Artificial Intelligence},
+%   year    = {2025},
+%   volume  = {7},
+%   number  = {3},
+%   pages   = {e240039},
+%   doi     = {10.1148/ryai.240039},
+%   note    = {Reserve candidate [Competing two-model screening comparison]}
+% }
+
+% @article{Chang2026AISTREAM,
+%   author  = {Chang, Yun-Woo and Ryu, Jung Kyu and An, Jin Kyung and Choi, Nami and Park, Young Mi and Ko, Kyung Hee},
+%   title   = {Breast Cancers Detected and Missed by {AI-CAD}: Results from the {AI-STREAM} Trial},
+%   journal = {Radiology: Artificial Intelligence},
+%   year    = {2026},
+%   volume  = {8},
+%   number  = {1},
+%   pages   = {e250281},
+%   doi     = {10.1148/ryai.250281},
+%   note    = {Reserve candidate [Missed-cancer analysis]}
+% }
+
+% @article{Moshina2026DBT,
+%   author  = {Moshina, Nataliia and Larsen, Marthe and Holen, {\AA}sne S. and Aase, Hildegunn S. and Obst-Gleditsch, Kerstin and Bartsch, Hauke and Oltedal, Leif and Chen, Yan and Hofvind, Solveig},
+%   title   = {Artificial Intelligence for Digital Breast Tomosynthesis Screening with and without Prior Examinations in {BreastScreen Norway}},
+%   journal = {Radiology: Artificial Intelligence},
+%   year    = {2026},
+%   volume  = {8},
+%   number  = {4},
+%   pages   = {e250988},
+%   doi     = {10.1148/ryai.250988},
+%   note    = {Reserve candidate [DBT screening workflow]}
+% }
+
+% @article{Milch2025Evidence,
+%   author  = {Milch, Hannah S. and Lee, Christoph I.},
+%   title   = {Establishing the Evidence Needed for {AI}-driven Mammography Screening},
+%   journal = {Radiology: Artificial Intelligence},
+%   year    = {2025},
+%   volume  = {7},
+%   number  = {3},
+%   pages   = {e250152},
+%   doi     = {10.1148/ryai.250152},
+%   note    = {Reserve candidate [Editorial commentary]}
+% }
+
+% @article{Yao2026TriagePartner,
+%   author  = {Yao, Michael S. and Chae, Allison},
+%   title   = {Artificial Intelligence as a Triage Partner in Breast Cancer Screening},
+%   journal = {Radiology: Artificial Intelligence},
+%   year    = {2026},
+%   volume  = {8},
+%   number  = {4},
+%   pages   = {e260493},
+%   doi     = {10.1148/ryai.260493},
+%   note    = {Reserve candidate [Editorial commentary]}
+% }
+
+% @misc{Kendall2025NLBS_FRDR,
+%   author       = {Kendall, Edward and others},
+%   title        = {Newfoundland and Labrador Breast Screening ({NLBS}) Dataset},
+%   year         = {2025},
+%   howpublished = {Federated Research Data Repository (FRDR)},
+%   doi          = {10.20383/103.01349},
+%   note         = {Reserve candidate [FRDR dataset DOI complementing Kendall2025NLBS]}
+% }
