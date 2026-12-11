@@ -1,0 +1,26 @@
+# Paper 1 — Independent Reviewer Stress Test & Audit Closure (`v2.2.1`)
+
+**Audited Package:** `manuscript/paper1/v2.2.1/`  
+**Independent Blind Subagent Auditor:** `ab73ab37-ed18-44f9-93d8-92ad6051189b` (read-only cross-examination of `v2.2.1` markdown, DOCX XML, LibreOffice-rendered PDFs, `stat_audit_v2_2_1.json`, `six_model_summary.json`, `exp1`/`exp2`/`exp3`, and RSNA guidelines)  
+**Benchmark Progression:** `v1 (82)` -> `v2 (86)` -> `v2.1 (88)` -> `v2.2 (90)` -> **`v2.2.1` (`93 / 100` pre-repair blind audit; post-repair fixes applied and re-verified below)**
+
+---
+
+## 1. Independent Blind Audit Summary (Audit A + Audit B)
+- **Audit A (Independent Statistical Reviewer):** Verified zero literal `0.0` p-values via `scipy.stats.norm.logsf` and log-domain Holm-Bonferroni (`|Z| = 39.07–45.16` -> `log10 Holm P = -332.01 to -443.45`, reported `<1e-300`), explicit separation of examination-level FOR from positive-cluster miss bounds (`N = 149`, NYU `3.04%`), suppression of degenerate zero-FN FOR bootstrap intervals, qualified cluster sign-flip assumptions (confirming concordant two-cancer clusters), Obuchowski (1998) cluster `Z` validation (`DEFF 1.016–1.124`), `<= 0.00002` permutation resolution reporting, zero-leakage two-stage nested bootstrap, and `100%` exact programmatic match across all tables and locked JSON outputs (`25 / 25` Numerical Accuracy & Reproducibility; `24 / 25` Methodology & Statistics).
+- **Audit B (Deputy Editor — RSNA Formatting & Scientific Completeness):** Verified strict adherence to Original Research word limits (`2,656` body words `<= 3,000`; `249` Abstract words `<= 250`), zero page-number fields on the Manuscript DOCX/PDF, crisp `10.5-pt Arial` landscape tables with zero mid-word wraps and zero detached footnotes, `6` unified Figure+Caption pages, `34 <= 35` strictly sequential references (`Meruvia Pastor O` vs `Meruvia-Pastor O` preserved), `<= 12`-page Supplement (`11` pages), and transparent disclosure of coupled image-input sets (`26,157` vs `24,736`), post-hoc extensions, and incomplete ablations (`23 / 25` Scientific Clarity & Limitations; `21 / 25` RSNA Compliance pre-repair).
+
+## 2. Specific Blind-Audit Findings & Direct `v2.2.1` Repairs Applied
+Every correctable defect identified by the blind auditor (`1` Major + `6` correctable Minor items) was fixed immediately and re-verified on rebuilt DOCX + LibreOffice PDF exports:
+
+| Blind-Audit Finding | Severity | Action Taken in Final `v2.2.1` Build | Post-Repair Verification |
+|---|---|---|---|
+| **1. `CLAIM` Row 24 printed non-anonymized GitHub URL (`Research-TRR-HI`)** | **Major** | Replaced with `Full Title Page ([Anonymized for peer review; URL provided on Title Page])` + added assertion across all anonymized DOCX files | Verified `TRR-HI = 0` and `Hasin = 0` in `Paper1_CLAIM_2024_Checklist_v2.2.1.pdf` and all 6 anonymized DOCX files |
+| **2. Orphan `Materials and Methods` + `Study Design` headings at bottom of MS p04** | **Minor** | Set `keep_with_next=True` on ALL `##`, `###`, and `####` headings in `build_v2_2_1_docx.py` | Verified on `Paper1_Manuscript_Anonymized_v2.2.1.pdf`: `Materials and Methods` cleanly starts top of `p5` |
+| **3. Orphan `Supplementary Tables` heading & small split tables in Supplement** | **Minor** | Enabled `keep_with_next=True` on Supplement headings and rows `0..n-2` for compact (`<= 10`-row) Supplement tables | Verified `Paper1_Supplementary_Materials_v2.2.1.pdf` stays `11` pages (`<= 12`) with clean table blocks |
+| **4. Duplicate legend block & internal repo/filename paths in Supplement** | **Minor** | Removed legacy `Figure_04_...png` / `scripts/...` / `reports/...` paths from Supplement S2, Table S8, and consolidated into one `Supplementary Figures` section | Verified zero `Figure_04_` or internal path strings in rebuilt `Paper1_Supplementary_Materials_v2.2.1.docx` |
+| **5. Abstract missing `confidence interval (CI)` expansion & model-subset clarity on CMMD/MIAS; Key Points acronyms unexpanded** | **Minor** | Expanded `95% confidence interval {CI}` and specified `Mammo-CLIP Chinese misses` / `transformer/GMIC film collapse` inside Abstract; expanded `NYU`, `CMMD`, `IMDB`, `MIAS` on first use in Key Points | Verified `Abstract = 249` words (`<= 250`) and `Main Body = 2,656` (`<= 3,000`) directly on rebuilt `.docx` |
+| **6. Unadjusted paired CIs vs 15-pair Holm `P = 0.074` nuance & DOCX author metadata** | **Minor** | Labeled paired bootstrap CIs as `unadjusted` in Methods and Table 4 footnote; cleared `author`/`last_modified_by` across all 8 DOCX files and bolded Summary Statement space run | Verified `verify_all_docx_clean` and full `zipfile.testzip()` PASS (`8/8` DOCX files) |
+
+## 3. Remaining Items Explicitly Requiring Author Action
+- Administrative / governance items cannot be fabricated autonomously (`[AUTHOR CONFIRMATION REQUIRED]`): full co-author roster/ORCIDs/CRediT/dual-first-author explanation, local IRB secondary-analysis determination, ICMJE COI & funding disclosures, exact AI-assisted writing tool/version/creator/access dates, sole submission & Paper 2 (*AnchorShift*) overlap confirmation, external biostatistician review sign-off, DUA/code-release permission, and final Editorial Manager `Build PDF` + `Approve Submission` inspection.
