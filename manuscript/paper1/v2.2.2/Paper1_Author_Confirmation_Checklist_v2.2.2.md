@@ -1,0 +1,15 @@
+# Paper 1 — Author Confirmation Checklist (`v2.2.2`)
+
+All remaining unresolved administrative, institutional-ethics, or external-submission items are marked `[AUTHOR CONFIRMATION REQUIRED]` across the `v2.2.2` package and must be completed before clicking **Approve Submission** on Editorial Manager (`https://www.editorialmanager.com/rad-ai/`):
+
+1. **Authors, Degrees, Affiliations, Dual-First-Author Note & ORCID iDs:** Complete co-author roster, academic degrees, department/institution addresses, dual-first-author contribution note (if applicable), and ORCID iDs inside `Paper1_Full_Title_Page_v2.2.2.docx` and `Paper1_Cover_Letter_v2.2.2.docx`.
+2. **Corresponding Author Contacts:** Complete full postal address, telephone number, email address, and ORCID iD in `Paper1_Full_Title_Page_v2.2.2.docx` and `Paper1_Cover_Letter_v2.2.2.docx`.
+3. **CRediT Contributor Roles & Analyst Verification:** Finalize exact CRediT assignments for all co-authors and confirm pipeline operator / biostatistical analyst qualifications (`CLAIM 2024` nonauthor/contributor transparency).
+4. **Local Institutional IRB / Secondary-Analysis Determination:** Separate from NLBS's original `HREB #2025.020` consent-waived public release, confirm your own institution's ethics/secondary-analysis determination in Methods Paragraph 1 and the Cover Letter.
+5. **Funding, Grant Numbers & Compute Support:** Confirm all grant numbers, departmental resources, and cloud/Modal compute acknowledgments.
+6. **Conflicts of Interest (ICMJE Forms):** Collect and confirm financial and nonfinancial disclosures for all authors.
+7. **AI-Assisted Writing & Editing Disclosure:** Confirm exact AI tool name(s), version(s), creator(s), access date(s), and scope in `Paper1_Cover_Letter_v2.2.2.docx` and anonymized `Acknowledgments` (`Paper1_Manuscript_Anonymized_v2.2.2.docx`), affirming full author responsibility for all verified code, numbers, and conclusions.
+8. **Sole Submission & Paper 2 Overlap Statement:** Confirm sole submission to *Radiology: Artificial Intelligence* and verify separation from Paper 2 (*AnchorShift* unlabeled domain adaptation) in `Paper1_Cover_Letter_v2.2.2.docx`.
+9. **Independent External Biostatistical Sign-Off:** Complete external biostatistician review of `scripts/run_statistical_audit_v2_2_1.py` and `reports/paper1/statistical_audit_v2_2_1/stat_audit_v2_2_1.json`.
+10. **Public Code & Data Sharing Verification:** Confirm final GitHub release branch/tag permissions and third-party dataset Data Use Agreement compliance (`CLAIM 2024` items 24–25).
+11. **Editorial Manager Upload & Submission PDF Approval:** Upload the 8 separate `.docx` submission files (and attach editable `.svg` / `1200 dpi` native figures if prompted by Editorial Manager's artwork designation) -> run **`Build PDF`** -> visually verify landscape tables (`Table 1–4`), `6` figures, `11`-page supplement (`<= 12`), zero page numbers, uniform `11-pt Arial`, and complete anonymization in Microsoft Word / Editorial Manager's rendered Submission PDF -> click **`Approve Submission`**.
