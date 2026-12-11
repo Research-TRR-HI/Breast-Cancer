@@ -22,6 +22,7 @@ This repository (`https://github.com/Research-TRR-HI/Breast-Cancer`) houses **tw
 - `paper1_bundle_sources/Paper1_Master_Reference_Architecture.md` & `Radiology_AI_2025_2026_Publication_Pattern_Audit_Paper1.md`: Master reference architecture and RSNA *Radiology: AI* publication-pattern audit.
 - `paper1_bundle_sources/Figure_Plan_and_Captions.md`, `generate_figures.py`, `generate_composites.py`, `Figures/{Main,Supplementary,Internal}/`, `Data/`: Reproducible figure generation scripts, plotted aggregate CSVs, and categorized figure outputs.
 - `paper1_bundle_sources/paper1_references.bib` & `Paper1_Reference_Audit.md`: Verified BibTeX library and reference audit.
+- `manuscript/paper1/{v1,v2,v2.1,v2.2,v2.2.1,v2.2.2,v2.2.3}/`: Versioned Paper 1 RSNA *Radiology: Artificial Intelligence* submission packages (historical versions preserved unchanged; `v2.2.3/` integrates confirmed authors, ORCIDs, `Independent Researchers, Dhaka` affiliation, equal-first-author footnote, shared 10-role CRediT, `USD 180` Modal self-funding, ChatGPT `GPT-6.2` & Gemini `Hydrogen` AI disclosures, transparent secondary-analysis ethics governance, Editorial Manager `8`-DOCX ZIP `Paper1_Submission_DOCX_v2.2.3_FINAL.zip`, and QC manifest).
 - `old_trash/`: Archived duplicates, superseded dossier snapshots, locator stubs, and `Figure_13_Exploratory_Rank_Summary_OPTIONAL.png` indexed in `old_trash/README.md`.
 
 ### `memory/` *(Shared Persistent Agent Memory)*
