@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="475.2pt" viewBox="0 0 540 475.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T22:37:28.838545</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 475.2 
+L 540 475.2 
+L 540 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 27.1728 106.947746 
+L 244.7712 106.947746 
+Q 255.2832 106.947746 255.2832 102.329795 
+L 255.2832 45.99079 
+Q 255.2832 41.372839 244.7712 41.372839 
+L 27.1728 41.372839 
+Q 16.6608 41.372839 16.6608 45.99079 
+L 16.6608 102.329795 
+Q 16.6608 106.947746 27.1728 106.947746 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 295.2288 106.947746 
+L 512.8272 106.947746 
+Q 523.3392 106.947746 523.3392 102.329795 
+L 523.3392 45.99079 
+Q 523.3392 41.372839 512.8272 41.372839 
+L 295.2288 41.372839 
+Q 284.7168 41.372839 284.7168 45.99079 
+L 284.7168 102.329795 
+Q 284.7168 106.947746 295.2288 106.947746 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 27.1728 231.632429 
+L 244.7712 231.632429 
+Q 255.2832 231.632429 255.2832 227.014478 
+L 255.2832 168.366498 
+Q 255.2832 163.748546 244.7712 163.748546 
+L 27.1728 163.748546 
+Q 16.6608 163.748546 16.6608 168.366498 
+L 16.6608 227.014478 
+Q 16.6608 231.632429 27.1728 231.632429 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 295.2288 231.632429 
+L 512.8272 231.632429 
+Q 523.3392 231.632429 523.3392 227.014478 
+L 523.3392 168.366498 
+Q 523.3392 163.748546 512.8272 163.748546 
+L 295.2288 163.748546 
+Q 284.7168 163.748546 284.7168 168.366498 
+L 284.7168 227.014478 
+Q 284.7168 231.632429 295.2288 231.632429 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #f8fafc; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_6">
+     <path d="M 12.456 25.76151 
+L 20.968969 25.76151 
+Q 23.388969 25.76151 23.388969 23.34151 
+L 23.388969 12.695572 
+Q 23.388969 10.275572 20.968969 10.275572 
+L 12.456 10.275572 
+Q 10.036 10.275572 10.036 12.695572 
+L 10.036 23.34151 
+Q 10.036 25.76151 12.456 25.76151 
+z
+" style="fill: #ffffff; stroke: #263238; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 700 11px 'DejaVu Sans'; text-anchor: start" x="12.456" y="21.053854" transform="rotate(-0 12.456 21.053854)">A</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 700 9.8px 'DejaVu Sans'; text-anchor: middle" x="275.256" y="23.71976" transform="rotate(-0 275.256 23.71976)">Source calibration, SHA-256 locking, and external evaluation</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(69.803953 67.517774)">1. RSNA Source Training &amp; Calibration</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(53.514734 75.994511)">4 RSNA-supervised + 2 NYU-pretrained models</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(71.237312 84.471249)">2,382 val_calib patients (97 cancers)</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(338.763391 67.615118)">2. Frozen Thresholds &amp; SHA-256 Lock</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(327.485187 76.091855)">Model-specific 98% / 95% thresholds frozen</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(327.486828 84.568593)">Scores SHA-256 locked before outcome join</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(81.383484 191.145313)">3. Primary External Test (NLBS)</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(48.245047 199.62205)">6,184 four-view screening studies (5,868 clusters)</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(61.402859 208.098788)">151 cancer-positive (149 positive clusters)</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(328.318625 191.027757)">4. Disclosed Post-Hoc Expansions (Exp 1-3)</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(313.270266 199.544919)">Exp 1: RSNA fine-tuning | Exp 2: Category C AUROC</text>
+    <text style="font: 7px 'DejaVu Sans'" transform="translate(322.688 208.216344)">Exp 3: CMMD, LUMINA, IMDB, MIAS (unpooled)</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 256.229947 74.160293 
+Q 269.998387 74.160293 282.313382 74.160293 
+" clip-path="url(#p9e8844c7ca)" style="fill: none; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 277.113382 71.560293 
+L 282.313382 74.160293 
+L 277.113382 76.760293 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #263238; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 320.648428 107.537977 
+Q 230.578402 135.34864 141.897126 162.730502 
+" clip-path="url(#p9e8844c7ca)" style="fill: none; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 147.632736 163.680652 
+L 141.897126 162.730502 
+L 146.098612 158.712104 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #263238; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 256.229947 197.690488 
+Q 269.998387 197.690488 282.313382 197.690488 
+" clip-path="url(#p9e8844c7ca)" style="fill: none; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 277.113382 195.090488 
+L 282.313382 197.690488 
+L 277.113382 200.290488 
+z
+" clip-path="url(#p9e8844c7ca)" style="fill: #263238; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_10">
+     <path d="M 330.307617 144.620345 
+L 451.468383 144.620345 
+Q 453.538383 144.620345 453.538383 142.550345 
+L 453.538383 128.145948 
+Q 453.538383 126.075948 451.468383 126.075948 
+L 330.307617 126.075948 
+Q 328.237617 126.075948 328.237617 128.145948 
+L 328.237617 142.550345 
+Q 328.237617 144.620345 330.307617 144.620345 
+z
+" style="fill: #fff8e1; stroke: #ffd54f; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: italic 6.9px 'DejaVu Sans'" transform="translate(332.285437 133.38887)">Zero NLBS labels used in training,</text>
+    <text style="font: italic 6.9px 'DejaVu Sans'" transform="translate(330.307617 141.11536)">checkpoint selection, or calibration</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_11">
+    <path d="M 37.6848 336.498341 
+L 239.5152 336.498341 
+Q 250.0272 336.498341 250.0272 332.100293 
+L 250.0272 285.041171 
+Q 250.0272 280.643122 239.5152 280.643122 
+L 37.6848 280.643122 
+Q 27.1728 280.643122 27.1728 285.041171 
+L 27.1728 332.100293 
+Q 27.1728 336.498341 37.6848 336.498341 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 300.4848 336.498341 
+L 502.3152 336.498341 
+Q 512.8272 336.498341 512.8272 332.100293 
+L 512.8272 285.041171 
+Q 512.8272 280.643122 502.3152 280.643122 
+L 300.4848 280.643122 
+Q 289.9728 280.643122 289.9728 285.041171 
+L 289.9728 332.100293 
+Q 289.9728 336.498341 300.4848 336.498341 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 37.6848 428.857366 
+L 239.5152 428.857366 
+Q 250.0272 428.857366 250.0272 424.459317 
+L 250.0272 373.002146 
+Q 250.0272 368.604098 239.5152 368.604098 
+L 37.6848 368.604098 
+Q 27.1728 368.604098 27.1728 373.002146 
+L 27.1728 424.459317 
+Q 27.1728 428.857366 37.6848 428.857366 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 300.4848 428.857366 
+L 502.3152 428.857366 
+Q 512.8272 428.857366 512.8272 424.459317 
+L 512.8272 373.002146 
+Q 512.8272 368.604098 502.3152 368.604098 
+L 300.4848 368.604098 
+Q 289.9728 368.604098 289.9728 373.002146 
+L 289.9728 424.459317 
+Q 289.9728 428.857366 300.4848 428.857366 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #ffffff; stroke: #263238; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <g id="patch_15">
+     <path d="M 12.456 265.999364 
+L 20.840063 265.999364 
+Q 23.260063 265.999364 23.260063 263.579364 
+L 23.260063 252.933426 
+Q 23.260063 250.513426 20.840063 250.513426 
+L 12.456 250.513426 
+Q 10.036 250.513426 10.036 252.933426 
+L 10.036 263.579364 
+Q 10.036 265.999364 12.456 265.999364 
+z
+" style="fill: #ffffff; stroke: #263238; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 700 11px 'DejaVu Sans'; text-anchor: start" x="12.456" y="261.291707" transform="rotate(-0 12.456 261.291707)">B</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 700 9.8px 'DejaVu Sans'; text-anchor: middle" x="275.256" y="263.957614" transform="rotate(-0 275.256 263.957614)">NL-Breast-Screening (NLBS) cohort construction and linkage units</text>
+   </g>
+   <g id="text_10">
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(95.479852 302.119059)">DICOM Archive &amp; Folders</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(67.824867 310.4747)">26,988 images across 5,997 case folders</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(80.150531 318.830342)">(6,430 folder-level subdirectories)</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(356.410922 302.119059)">Unique Studies &amp; Clusters</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(333.163312 310.4747)">6,359 unique StudyInstanceUID studies</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(338.797594 318.830342)">5,942 patient-like clusters (149 pos)</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(93.396914 388.101239)">Matched Four-View Cohort</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(67.806 396.45688)">6,184 studies (175 incomplete excluded)</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(60.390656 404.812521)">26,157 associated / 24,736 canonical images</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(93.56618 413.168162)">5,868 patient-like clusters</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(338.275781 388.101239)">Primary Cohort Reference Outcomes</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(327.896133 396.45688)">151 cancer-positive (149 positive clusters)</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(345.640992 404.812521)">6,033 noncancer (4,557 normal;</text>
+    <text style="font: 6.9px 'DejaVu Sans'" transform="translate(353.811023 413.168162)">1,476 false-positive recalls)</text>
+   </g>
+   <g id="text_14">
+    <text style="font: italic 6.8px 'DejaVu Sans'; text-anchor: middle" x="270" y="457.781741" transform="rotate(-0 270 457.781741)">Secondary cohort breakdowns are detailed in Table 1; four-view study count is not a patient count.</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 250.97523 308.570732 
+Q 269.999863 308.570732 287.571051 308.570732 
+" clip-path="url(#pbdc16183e8)" style="fill: none; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 282.371051 305.970732 
+L 287.571051 308.570732 
+L 282.371051 311.170732 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #263238; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 399.415045 337.390581 
+Q 270.000463 352.551165 142.029454 367.542639 
+" clip-path="url(#pbdc16183e8)" style="fill: none; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 147.49665 369.51995 
+L 142.029454 367.542639 
+L 146.891621 364.355268 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #263238; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 250.97523 398.730732 
+Q 269.999863 398.730732 287.571051 398.730732 
+" clip-path="url(#pbdc16183e8)" style="fill: none; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 282.371051 396.130732 
+L 287.571051 398.730732 
+L 282.371051 401.330732 
+z
+" clip-path="url(#pbdc16183e8)" style="fill: #263238; stroke: #263238; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9e8844c7ca">
+   <rect x="7.2" y="7.2" width="525.6" height="230.897561"/>
+  </clipPath>
+  <clipPath id="pbdc16183e8">
+   <rect x="7.2" y="248.097561" width="525.6" height="219.902439"/>
+  </clipPath>
+ </defs>
+</svg>
