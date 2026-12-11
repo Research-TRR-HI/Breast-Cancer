@@ -1,0 +1,163 @@
+{
+  "package_version": "v2.2.4",
+  "baseline_version": "v2.2.3",
+  "target_journal": "Radiology: Artificial Intelligence (RSNA)",
+  "article_type": "Original Research",
+  "submission_portal": "https://www.editorialmanager.com/rad-ai/",
+  "experimental_statistical_code_revision_sha": "f85284802d82e756c10f8516c9a00c664d211e81",
+  "word_counts_docx": {
+    "Abstract": 244,
+    "Introduction": 342,
+    "Materials_and_Methods": 795,
+    "Results": 982,
+    "Discussion": 670,
+    "Main_Total": 2789,
+    "Summary_Statement_Chars": 186,
+    "References": 34,
+    "Tables": 4,
+    "Figures": 6
+  },
+  "scientific_invariance_verified": {
+    "baseline": "v2.2.3",
+    "target": "v2.2.4",
+    "manuscript_tables_identical_cell_by_cell": true,
+    "supplement_tables_identical_cell_by_cell": true,
+    "table_diffs": [],
+    "introduction_numeric_tokens_identical": true,
+    "discussion_numeric_tokens_identical": true,
+    "results_numeric_tokens_added": [
+      "95%",
+      "50",
+      "95%",
+      "95%",
+      "95%",
+      "95%",
+      "4",
+      "331",
+      "4",
+      "95%",
+      "95%",
+      "1.21%",
+      "95%",
+      "1.21%",
+      "4",
+      "331",
+      "95%",
+      "0.29%",
+      "2.54%",
+      "3.47%",
+      "50",
+      "50",
+      "4",
+      "4",
+      "95%",
+      "4",
+      "4",
+      "95%",
+      "50",
+      "4",
+      "95%",
+      "95%",
+      "4",
+      "4",
+      "4"
+    ],
+    "results_numeric_tokens_removed": [],
+    "zip_extract_and_open_verified": [
+      "Paper1_CLAIM_2024_Checklist_v2.2.4.docx",
+      "Paper1_Cover_Letter_v2.2.4.docx",
+      "Paper1_Figures_v2.2.4.docx",
+      "Paper1_Full_Title_Page_v2.2.4.docx",
+      "Paper1_Manuscript_Anonymized_v2.2.4.docx",
+      "Paper1_STARD_AI_2025_Checklist_v2.2.4.docx",
+      "Paper1_STROBE_Checklist_v2.2.4.docx",
+      "Paper1_Supplementary_Materials_v2.2.4.docx"
+    ],
+    "zip_sha256": "6e570447fbb240151bd550d2f676c5ecb3decd721639f90c89509b7055638f2c"
+  },
+  "deliverables_docx": [
+    {
+      "filename": "Paper1_CLAIM_2024_Checklist_v2.2.4.docx",
+      "bytes": 41676,
+      "sha256": "ff5edf47811df8e1c5df9431a4038b984ebd02ca8e1f669cc3a32402774b4bbf",
+      "rendered_pdf_pages": 4
+    },
+    {
+      "filename": "Paper1_Cover_Letter_v2.2.4.docx",
+      "bytes": 40103,
+      "sha256": "2ab962d91837d26dcd55d14e167371f054ea3427b5e29bc41cebf2b2b34e68ea",
+      "rendered_pdf_pages": 4
+    },
+    {
+      "filename": "Paper1_Figures_v2.2.4.docx",
+      "bytes": 5413866,
+      "sha256": "461a3a2a07b328810071a63ba0ffa390078ca8dd445882bf7c923241ad76eb04",
+      "rendered_pdf_pages": 6
+    },
+    {
+      "filename": "Paper1_Full_Title_Page_v2.2.4.docx",
+      "bytes": 40987,
+      "sha256": "51c8e5100831b9aec3046300268d4c0626c6a4b883055e65e0319de73dd6e825",
+      "rendered_pdf_pages": 6
+    },
+    {
+      "filename": "Paper1_Manuscript_Anonymized_v2.2.4.docx",
+      "bytes": 61749,
+      "sha256": "f5674f3862e164673ce047a10b9fe6c1312e0e59ffbd96d7529a1041b026029d",
+      "rendered_pdf_pages": 28
+    },
+    {
+      "filename": "Paper1_STARD_AI_2025_Checklist_v2.2.4.docx",
+      "bytes": 40561,
+      "sha256": "2a66f81973aa4b5f9aadf7e6384ba4b16dbf8fc4ceca805469dc392dcfaee6a5",
+      "rendered_pdf_pages": 3
+    },
+    {
+      "filename": "Paper1_STROBE_Checklist_v2.2.4.docx",
+      "bytes": 40118,
+      "sha256": "cbb4e65b08be86e5a1398bfd4e567de1685496946cbcddd453182cdbae052d31",
+      "rendered_pdf_pages": 2
+    },
+    {
+      "filename": "Paper1_Supplementary_Materials_v2.2.4.docx",
+      "bytes": 1316458,
+      "sha256": "68b90e7cecd0cdae7e288ca810cdb883ac681718fcdd4b196b0f37eff1dd2c42",
+      "rendered_pdf_pages": 9
+    }
+  ],
+  "zip_archive": {
+    "filename": "Paper1_Submission_DOCX_v2.2.4_FINAL.zip",
+    "bytes": 6976632,
+    "sha256": "6e570447fbb240151bd550d2f676c5ecb3decd721639f90c89509b7055638f2c",
+    "verified_extracted_members": [
+      "Paper1_CLAIM_2024_Checklist_v2.2.4.docx",
+      "Paper1_Cover_Letter_v2.2.4.docx",
+      "Paper1_Figures_v2.2.4.docx",
+      "Paper1_Full_Title_Page_v2.2.4.docx",
+      "Paper1_Manuscript_Anonymized_v2.2.4.docx",
+      "Paper1_STARD_AI_2025_Checklist_v2.2.4.docx",
+      "Paper1_STROBE_Checklist_v2.2.4.docx",
+      "Paper1_Supplementary_Materials_v2.2.4.docx"
+    ]
+  },
+  "submission_blockers_classified": {
+    "COMPLETE": [
+      "Corrected all 6 dataset licenses (RSNA-SMBC non-commercial DUA/no redistribution, NLBS CC BY 4.0, CMMD CC BY 4.0 + TCIA, LUMINA CC BY-NC 4.0, IMDB IBIA Biotech-PRIDE/FeED/unestablished unrestricted redistribution, MIAS CC BY 2.0 UK)",
+      "Corrected all 7 upstream model licenses (NYU GMIC & Four-View AGPL-3.0, NYU GLAM proprietary non-commercial research-only, Shen End2End & Mammo-CLIP CC BY-NC-SA 4.0, DINOv2 Apache-2.0, TorchVision ResNet-50 BSD-3-Clause) and distinguished RSNA-trained checkpoints",
+      "Rewrote Full Title Page & Cover Letter Data/Code Availability opening verbatim with RSNA third-party statement + added unanonymized Acknowledgments on Full Title Page",
+      "Added public GitHub URL and exact immutable code revision f85284802d82e756c10f8516c9a00c664d211e81, prior-cohort secondary evaluation statement, and sample-size justification to Methods (795 <= 800 words)",
+      "Added prior source-dataset publications disclosure to Cover Letter (0 Paper 2 mentions)",
+      "Added omitted ResNet-50 false omission rate 1.21% (4/331; 95% CI: 0.29%, 2.54%; examination upper bound: 3.47%) to Results (982 <= 1,000 words)",
+      "Locally defined all abbreviations across Figures 1\u20136, Tables 1\u20134, Tables S1\u2013S8, and Figures S1\u2013S6; preserved 100% scientific table/data invariance; fixed Landscape Table page breaks & margins (0 blank pages, 0 detached notes, Supplement 9 <= 12 pp)"
+    ],
+    "AUTHOR ACTION REQUIRED": [
+      "Insert exact upload date on Paper1_Cover_Letter_v2.2.4.docx line 1",
+      "Retain/verify signed/accepted RSNA-SMBC Kaggle DUA & IBIA usage-rights compliance records and prepare source dataset paper PDFs if requested by Editorial Manager",
+      "Both authors sign ICMJE COI disclosures, approve portal metadata, upload 8 DOCX files to https://www.editorialmanager.com/rad-ai/, click Build PDF, verify rendered PDF, and click Approve Submission"
+    ],
+    "EXTERNAL ACTION REQUIRED": [
+      "Radiology: Artificial Intelligence editorial determination on whether documented original dataset governance + public de-identification suffices without local IRB approval/exemption/waiver, plus Independent Researchers affiliation acceptance & optional TRR-HI URL blinding check (draft email prepared, NOT sent)",
+      "New York University Office of Industrial Liaison clarification/permission regarding nyukat/GLAM common_functions.get_max_window PyTorch 2.x floor-division runtime compatibility patch vs LICENSE clause 3 no-modification clause (draft email prepared, NOT sent)"
+    ]
+  }
+}
