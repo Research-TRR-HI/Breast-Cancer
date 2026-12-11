@@ -1,0 +1,113 @@
+{
+  "package_version": "v2.2.3",
+  "baseline_version": "v2.2.2",
+  "target_journal": "Radiology: Artificial Intelligence (RSNA)",
+  "article_type": "Original Research",
+  "submission_portal": "https://www.editorialmanager.com/rad-ai/",
+  "word_counts_docx": {
+    "Abstract": 244,
+    "Introduction": 342,
+    "Materials_and_Methods": 797,
+    "Results": 970,
+    "Discussion": 670,
+    "Main_Total": 2779,
+    "Summary_Statement_Chars": 186,
+    "References": 34,
+    "Tables": 4,
+    "Figures": 6
+  },
+  "scientific_invariance_diff_lines": {
+    "draft_changed_lines": 6,
+    "supplement_changed_lines": 2
+  },
+  "qc_assertions": {
+    "tahsin_orcid_tp": true,
+    "hasin_orcid_tp": true,
+    "tahsin_email_tp": true,
+    "hasin_email_tp": true,
+    "tahsin_tel_tp": true,
+    "tahsin_addr_tp": true,
+    "equal_footnote_tp": true,
+    "funding_180_tp": true,
+    "coi_tp": true,
+    "ai_disclosure_tp": true,
+    "ai_disclosure_ms_ack": true,
+    "no_paper2_anywhere": true,
+    "no_fabricated_irb": true,
+    "editorial_manager_cl": true
+  },
+  "deliverables_docx": [
+    {
+      "filename": "Paper1_CLAIM_2024_Checklist_v2.2.3.docx",
+      "bytes": 41683,
+      "sha256": "78df8def2e73d1f224b6630628ad19e1037884a15b509deb5eeeb03aec416c1b",
+      "rendered_pdf_pages": 4
+    },
+    {
+      "filename": "Paper1_Cover_Letter_v2.2.3.docx",
+      "bytes": 39415,
+      "sha256": "938ef62519703f02531474f732338fefe00d98b1c6cd6649dc12945476453bcb",
+      "rendered_pdf_pages": 3
+    },
+    {
+      "filename": "Paper1_Figures_v2.2.3.docx",
+      "bytes": 5413559,
+      "sha256": "0531067074ef6234690ac18a5b8ff14c819b26959ca067349e3f3faa325b8ca1",
+      "rendered_pdf_pages": 6
+    },
+    {
+      "filename": "Paper1_Full_Title_Page_v2.2.3.docx",
+      "bytes": 39555,
+      "sha256": "41e9606933da6b03badac314fac26d97db91939903c5b2a7c486495f72d8ff8f",
+      "rendered_pdf_pages": 4
+    },
+    {
+      "filename": "Paper1_Manuscript_Anonymized_v2.2.3.docx",
+      "bytes": 60484,
+      "sha256": "949d6a8ae919e77a1b5016cc51fa8006105ada871bd8943c7baa8eeb54d983e3",
+      "rendered_pdf_pages": 27
+    },
+    {
+      "filename": "Paper1_STARD_AI_2025_Checklist_v2.2.3.docx",
+      "bytes": 40505,
+      "sha256": "9b25fa5c0124f9d1187c908249ae2b88164d4a645aae0e5a35152a9b19db8b4f",
+      "rendered_pdf_pages": 3
+    },
+    {
+      "filename": "Paper1_STROBE_Checklist_v2.2.3.docx",
+      "bytes": 40094,
+      "sha256": "b4cebe1c3c0b5656f7aac4e46ff57cf0c7ab882afe043d7b553d7500d1b7eae2",
+      "rendered_pdf_pages": 2
+    },
+    {
+      "filename": "Paper1_Supplementary_Materials_v2.2.3.docx",
+      "bytes": 1314996,
+      "sha256": "2bcc1e07bbe8eca43ca3d619756c9459cfa5723503b57be44106cfde1d3e6a45",
+      "rendered_pdf_pages": 11
+    }
+  ],
+  "zip_archive": {
+    "filename": "Paper1_Submission_DOCX_v2.2.3_FINAL.zip",
+    "bytes": 6971487,
+    "sha256": "74d577781f9f1897c25459bf1a4bc23fb815d1b47f68fbb00533a92b6bb31e6a",
+    "member_count": 8
+  },
+  "status_summary": {
+    "COMPLETE": [
+      "Updated Full Title Page with verified authors, awarded CSE BSc degrees, Independent Researchers Dhaka affiliation, ORCIDs, sole corresponding author (Tahsin Raihan Robbani), equal-contribution footnote, shared 10-role CRediT statement, operator/analyst qualifications, USD 180 (USD 90 each) Modal self-funding, COI statement, ChatGPT GPT-6.2 & Gemini Hydrogen disclosure, non-fabricated ethics governance statement, data/code sharing statement, and prior-publication/sole-submission statement",
+      "Updated Cover Letter for Editorial Manager with dual-first-author justification, sole-submission & no-formal-preprint attestation (zero Paper 2 / AnchorShift references), funding/COI/ethics transparency, AI tool disclosure, and verified correspondence signature",
+      "Updated Anonymized Main Manuscript Methods paragraph 1 (operator/analyst qualifications & transparent non-waived/non-approved secondary-analysis ethics phrasing, 797 <= 800 words) and anonymized Acknowledgments (AI disclosure & qualifications without identifying leaks)",
+      "Updated CLAIM 2024 (44 items), STROBE (22 items), and STARD-AI 2025 (30 items) DOCX checklists",
+      "Preserved all scientific results, tables, statistics, references, and 1200-dpi / SVG figures identical to v2.2.2; verified 11.0-pt Arial MS typography, zero MS page numbers, 11-page Supplement (<= 12), zero anonymization leaks, and LibreOffice PDF visual QC"
+    ],
+    "AUTHOR ACTION REQUIRED": [
+      "Insert exact submission upload date at the top of Paper1_Cover_Letter_v2.2.3.docx",
+      "Both authors review and approve final compiled Editorial Manager submission package, author metadata fields, ICMJE COI disclosure forms, and corresponding-author submission agreement",
+      "Tahsin Raihan Robbani logs into https://www.editorialmanager.com/rad-ai/, uploads the 8 DOCX files with correct designations, runs Build PDF, verifies the Submission PDF layout/blinding, and clicks Approve Submission"
+    ],
+    "EXTERNAL ACTION REQUIRED": [
+      "Local/institutional secondary-analysis ethics determination letter if formally requested by the Radiology: Artificial Intelligence editorial office (the authors documented zero patient contact and no separate local ethics approval, exemption, or waiver obtained)",
+      "Radiology: Artificial Intelligence Editorial Office & Peer Review decision upon Editorial Manager submission"
+    ]
+  }
+}
