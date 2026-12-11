@@ -1,7 +1,7 @@
 # Research Documentation Index & Source-of-Truth Hierarchy
 
 **Repository:** `https://github.com/Research-TRR-HI/Breast-Cancer` (`docs/master-repo-cleanup` / `main`)  
-**Last Updated:** `2026-12-10`  
+**Last Updated:** `2026-12-12`  
 **Scope:** Two-paper breast cancer screening AI program — **Paper 1** (Source-Frozen External Evaluation Benchmark) and **Paper 2** (*AnchorShift*, strictly separate Stage D unlabeled-target adaptation).
 
 ---
@@ -62,6 +62,7 @@ When any numbers, denominators, model counts, or status statements conflict acro
 - `paper1_bundle_sources/generate_figures.py` & `paper1_bundle_sources/generate_composites.py` — Reproducible plotting & composite scripts
 - `paper1_bundle_sources/Figures/{Main,Supplementary,Internal}/` & `paper1_bundle_sources/Data/` — Reorganized figure outputs and plotted CSVs
 - `paper1_bundle_sources/paper1_references.bib` & `paper1_bundle_sources/Paper1_Reference_Audit.md` — Verified BibTeX bibliography and reference audit
+- **Paper 1 Submission Manuscripts (`manuscript/paper1/`):** Versioned packages `v1/`, `v2/`, `v2.1/`, `v2.2/`, `v2.2.1/`, `v2.2.2/` (preserved untouched), and latest finalized submission package [`manuscript/paper1/v2.2.3/Paper1_Submission_README_v2.2.3.md`](manuscript/paper1/v2.2.3/Paper1_Submission_README_v2.2.3.md) & [`Paper1_Submission_Package_Manifest_v2.2.3.json`](manuscript/paper1/v2.2.3/Paper1_Submission_Package_Manifest_v2.2.3.json) (`8` RSNA Editorial Manager `.docx` files + `Paper1_Submission_DOCX_v2.2.3_FINAL.zip`)
 
 ### Tier 7 — Historical Briefs & Archive
 - [`Paper1_External_Validation_Research_Context.md`](Paper1_External_Validation_Research_Context.md) — Historical `2026-11-21` Paper 1 design brief (with `HISTORICAL` banner)
