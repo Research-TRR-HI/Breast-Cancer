@@ -1,0 +1,109 @@
+{
+  "schema_version": "paper1_statistical_audit_v2_2_1_manifest",
+  "generated_at_utc": "2026-12-11T07:02:53.038863+00:00",
+  "software": {
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  },
+  "config": {
+    "seed": 42,
+    "n_boot": 2000,
+    "n_perm_dismissal": 50000,
+    "target_recall": 0.98,
+    "alpha": 0.05
+  },
+  "inputs": [
+    {
+      "path": "reports\\paper1\\six_model_final\\six_model_summary.json",
+      "sha256": "94fa41cf54c5c11dccc5859b366319e2a3570b1665be4ed2cf3c83f6ff0743ae",
+      "rows": null
+    },
+    {
+      "path": "datasets\\paper1\\nlbs_4view_study_eligibility.csv",
+      "sha256": "34c12224ffecf60f688c7b6d18d16afe85e001c2239230d0c1415d97f7b88bb0",
+      "rows": 6359
+    },
+    {
+      "path": "datasets\\nlbs\\exam_manifest.csv",
+      "sha256": "42ab8822d229ace6b721f66c178d059ba28a992bc41d4afbf14b42f31fc1950a",
+      "rows": 6359
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\locked_nlbs\\ce_b5_locked_nlbs_predictions.csv",
+      "sha256": "3cac46aa2c277703f241b397374f8b5629262d69a9146423c0a5a8438fe22da1",
+      "rows": 6359
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\inputs\\ce_b5_rsna.csv",
+      "sha256": "24eadeb699c2a07895ba7c084ff3b46e7f8500800e72b9f9fc5cc010e392a2b5",
+      "rows": 2382
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\locked_nlbs\\trust_b5_locked_nlbs_predictions.csv",
+      "sha256": "adacefca5900e3c3a7489f3c4efca644c368c12f14fa5916fa098610365c0ee8",
+      "rows": 6359
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\inputs\\trust_b5_rsna.csv",
+      "sha256": "75243ba39a35f44d772e4bc7c790952e3cf9a1b102ce4973772620672331fecd",
+      "rows": 2382
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\locked_nlbs\\dinov2_rsna_locked_nlbs_predictions.csv",
+      "sha256": "96fce5c9a188a273435869254594d08f0bafe9b918e3280bb689a22ceb9891bd",
+      "rows": 6359
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\inputs\\dinov2_rsna_rsna.csv",
+      "sha256": "750a7a50494c47da56b707328b13512c81fbef3585b75b8288fcce03783cab50",
+      "rows": 2382
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\locked_nlbs\\resnet50_rsna_locked_nlbs_predictions.csv",
+      "sha256": "5566a1b55a58cbe099806b0fa865bf6f5fb1438c09f65f4fc5e303ad011aa3ee",
+      "rows": 6359
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\inputs\\resnet50_rsna_rsna.csv",
+      "sha256": "53df99de19a3d512c57a667bde5df92731094003fc012e8edd6e2b79e439c13f",
+      "rows": 2382
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\locked_nlbs\\gmic_pretrained_locked_nlbs_predictions.csv",
+      "sha256": "6aa2f7003f14536be32132efa8ad8bc2caf4f80b64c7fa5be9fdc4b9f4eecc00",
+      "rows": 6359
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\inputs\\gmic_pretrained_rsna.csv",
+      "sha256": "a932fca057676aa56ff5d54ad1354738ea2888ad39b31e6e90dd96979366fd9c",
+      "rows": 2382
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\locked_nlbs\\nyu_fourview_pretrained_locked_nlbs_predictions.csv",
+      "sha256": "d8e7d400d38f82770f3b871fb6161fea2c521d40990bb83ad3fa582c25ad550c",
+      "rows": 6184
+    },
+    {
+      "path": "reports\\paper1\\six_model_final\\inputs\\nyu_fourview_pretrained_rsna.csv",
+      "sha256": "cdf75900e6daa464732dd4f922eff67da29c45c45787f1d2cb5ac42a1db5e0d5",
+      "rows": 2382
+    },
+    {
+      "path": "reports/paper1/expanded/exp1/predictions_locked/gmic_rsna_finetuned_locked_nlbs_predictions.csv",
+      "sha256": "905707c046a13d0c7d8b84d1694e1c575a4f975c64e3b0c60a44b74317cf7b2f",
+      "rows": 6359
+    },
+    {
+      "path": "reports/paper1/expanded/exp1/predictions_locked/nyu_fourview_rsna_finetuned_locked_nlbs_predictions.csv",
+      "sha256": "c45255414e8f91ee107b7472e3faa57f50e16d4376d13914999f1ab82b4ddd4c",
+      "rows": 6184
+    }
+  ],
+  "outputs": {
+    "stat_audit_v2_2_1_json_sha256": "fbb07c2b6a20e3b4ff806e63b187ce051625ff5d53f1c50e77dd8ecbe4de3725"
+  }
+}
